@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.CreateBouncerTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.CreateBouncerLabel_xPosition}" for="xPosition" />
+                    <h:inputText id="xPosition" value="#{bouncerController.selected.xPosition}" title="#{bundle.CreateBouncerTitle_xPosition}" required="true" requiredMessage="xPosition cannot be empty." />
+                    <h:outputLabel value="#{bundle.CreateBouncerLabel_yPosition}" for="yPosition" />
+                    <h:inputText id="yPosition" value="#{bouncerController.selected.yPosition}" title="#{bundle.CreateBouncerTitle_yPosition}" required="true" requiredMessage="yPosition cannot be empty."/>
+                    <h:outputLabel value="#{bundle.CreateBouncerLabel_ySpeed}" for="ySpeed" />
+                    <h:inputText id="ySpeed" value="#{bouncerController.selected.ySpeed}" title="#{bundle.CreateBouncerTitle_ySpeed}" required="true" requiredMessage="ySpeed cannot be empty."/>
+                    <h:outputLabel value="#{bundle.CreateBouncerLabel_size}" for="size" />
+                    <h:inputText id="size" value="#{bouncerController.selected.size}" title="#{bundle.CreateBouncerTitle_size}" required="true" requiredMessage="Size cannot be empty."/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{bouncerController.create}" value="#{bundle.CreateBouncerSaveLink}" />
+                <br />
+                <br />
+                <h:commandLink action="#{bouncerController.prepareList}" value="#{bundle.CreateBouncerShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.CreateBouncerIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

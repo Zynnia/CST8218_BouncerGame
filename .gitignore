@@ -1,0 +1,78 @@
+# Maven build output
+
+target/
+
+pom.xml.tag
+
+pom.xml.releaseBackup
+
+pom.xml.versionsBackup
+
+pom.xml.next
+
+release.properties
+
+dependency-reduced-pom.xml
+
+buildNumber.properties
+
+# NetBeans generated files
+
+nbproject/private/
+
+nbproject/build-impl.xml
+nbproject/genfiles.properties
+
+nbproject/project.properties~
+
+nbproject/project.xml~
+
+nbactions.xml
+
+1 2 3 4
+
+1 2 3 4
+
+nbactions-*.xml
+
+!nbproject/project.properties
+
+!nbproject/project.xml
+
+# GlassFish and local settings
+
+**/glassfish-resources.xml
+
+**/sun-resources.xml
+
+**/glassfish-web.xml
+
+# IDE caches
+
+.nb-gradle/
+
+*.nbattrs
+
+.classpath
+
+.project
+
+.settings/
+
+.idea/
+
+*.iml
+
+out/
+
+# Logs
+
+*.log
+
+*.tmp
+
+# OS files
+
+.DS_Store
+
+Thumbs.db
