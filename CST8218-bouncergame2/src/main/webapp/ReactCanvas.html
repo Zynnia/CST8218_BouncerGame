@@ -97,7 +97,25 @@ function App() {
     <h1>Bouncer Simulation</h1>
 
         <BouncerCanvas bouncers={bouncers} />
-    
+     
+        <table border="1" cellPadding="10">
+            <thead>
+                <tr>
+                    <th>X Position</th>
+                    <th>Y Position</th>
+                    <th>Size</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {bouncers.map((record) => (
+                    <BouncerRow
+                        key={record.id}
+                        bouncer={record}
+                    />
+                ))}
+            </tbody>
+        </table>
         </div>
     );
     
@@ -151,6 +169,19 @@ function BouncerCanvas({ bouncers }) {
     );
 }
 
+function BouncerRow(props) {
+        const bouncer = props.bouncer;
+
+        return (
+          <tr>
+            <td>{bouncer.xPosition}</td>
+            <td>{bouncer.yPosition}</td>
+            <td>{bouncer.size}</td>
+
+            </tr>
+            
+        );
+      }
       // Mount the App component into the #root element of the page
       const container = document.getElementById('root');
       const root = createRoot(container);
