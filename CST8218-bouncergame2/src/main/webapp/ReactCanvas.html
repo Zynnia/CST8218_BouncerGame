@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Assignment 2 Bouncer</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <!--
+ 
+This setup is not suitable for production. -->
+
+<!--
+ 
+Only use it in development! -->
+
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<script async src="https://ga.jspm.io/npm:es-module-shims@1.7.0/dist/es-module-shims.js"></script>
+
+<script type="importmap">
+{"imports": {
+"react": "https://esm.sh/react?dev",
+"react-dom/client": "https://esm.sh/react-dom/client?dev"}}
+</script>
+  </head>
+  <body>
+    <div id="root"></div>
+   <script type="text/babel" data-type="module" >
+       
+
+import React, {useEffect,useState, StrictMode, useRef } from 'react';
+
+import { createRoot} from 'react-dom/client'
+
+
+/*
+ * App serves as the root component of the react page.
+ * 
+ */
+function App() {
+    const [bouncers, setBouncers] = useState([]);
+
+    /*
+     * Method loadBouncers() is used with useEffect to
+     * synchronize data from the internal system (database)
+     * 
+     * This method make a fetch request, in this case it will use a 
+     * GET api call to the bouncers endpoint to retrieve all current bouncers
+     * objects in the database
+     */
+    useEffect(() => {
+        async function loadBouncers() {
+            try {
+                const response = await fetch("http://localhost:8080/CST8218-bouncergame2/resources/cst8218.huyn0126.bouncergame.brian.entity.bouncer/bouncers", {
+                    headers: {
+                        Accept: "application/json"
+                    }
+                });
+                
+                //Verify if the api call was sucessful
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                
+                const data = await response.json();
+                setBouncers(data);
+
+            } catch (error) {
+                console.error("Error loading bouncers:", error);
+            }
+        }
+
+        // Load immediately
+        loadBouncers();
+
+        // Refresh data every second
+        const timerId = setInterval(loadBouncers, 1000);
+
+        // Cleanup when component unmounts
+        return () => clearInterval(timerId);
+
+    }, []);
+
+    return (
+       
+<div>
+    <h1>Bouncer Simulation</h1>
+
+        <BouncerCanvas bouncers={bouncers} />
+    
+        </div>
+    );
+    
+}
+
+/*
+ * This function serves as a component to the React APP
+ * it is responsible for drawing the canvas on to the React page
+ * 
+ * Takes as input a bouncers state
+ */
+function BouncerCanvas({ bouncers }) {
+    const canvasRef = useRef(null);
+
+
+/*
+ * Used to draw a list of bouncer objects on to the screen 
+ */
+    useEffect(() => {
+        const canvas = canvasRef.current;
+        const ctx = canvas.getContext("2d");
+
+        // Clear canvas
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Draw each bouncer
+        bouncers.forEach((bouncer) => {
+            ctx.fillStyle = "blue";
+
+            ctx.fillRect(
+                bouncer.xPosition,
+                bouncer.yPosition,
+                bouncer.size,
+                bouncer.size
+            );
+        });
+
+    }, [bouncers]);
+
+    return (
+        <canvas
+            ref={canvasRef}
+            width={500}
+            height={500}
+            style={{ border: "1px solid black" }}
+        />
+    );
+}
+
+      const container = document.getElementById('root');
+      const root = createRoot(container);
+      root.render(<App />);
+
+    </script>
+  </body>
+</html>
