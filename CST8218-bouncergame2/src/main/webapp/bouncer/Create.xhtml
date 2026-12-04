@@ -14,15 +14,16 @@
                 <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
             </h:panelGroup>
             <h:form>
+                <!-- Assignment 2: labels, titles and required messages all come from the bundle, so they follow the selected language -->
                 <h:panelGrid columns="2">
                     <h:outputLabel value="#{bundle.CreateBouncerLabel_xPosition}" for="xPosition" />
-                    <h:inputText id="xPosition" value="#{bouncerController.selected.xPosition}" title="#{bundle.CreateBouncerTitle_xPosition}" required="true" requiredMessage="xPosition cannot be empty." />
+                    <h:inputText id="xPosition" value="#{bouncerController.selected.xPosition}" title="#{bundle.CreateBouncerTitle_xPosition}" required="true" requiredMessage="#{bundle.CreateBouncerRequired_xPosition}" />
                     <h:outputLabel value="#{bundle.CreateBouncerLabel_yPosition}" for="yPosition" />
-                    <h:inputText id="yPosition" value="#{bouncerController.selected.yPosition}" title="#{bundle.CreateBouncerTitle_yPosition}" required="true" requiredMessage="yPosition cannot be empty."/>
+                    <h:inputText id="yPosition" value="#{bouncerController.selected.yPosition}" title="#{bundle.CreateBouncerTitle_yPosition}" required="true" requiredMessage="#{bundle.CreateBouncerRequired_yPosition}"/>
                     <h:outputLabel value="#{bundle.CreateBouncerLabel_ySpeed}" for="ySpeed" />
-                    <h:inputText id="ySpeed" value="#{bouncerController.selected.ySpeed}" title="#{bundle.CreateBouncerTitle_ySpeed}" required="true" requiredMessage="ySpeed cannot be empty."/>
+                    <h:inputText id="ySpeed" value="#{bouncerController.selected.ySpeed}" title="#{bundle.CreateBouncerTitle_ySpeed}" required="true" requiredMessage="#{bundle.CreateBouncerRequired_ySpeed}"/>
                     <h:outputLabel value="#{bundle.CreateBouncerLabel_size}" for="size" />
-                    <h:inputText id="size" value="#{bouncerController.selected.size}" title="#{bundle.CreateBouncerTitle_size}" required="true" requiredMessage="Size cannot be empty."/>
+                    <h:inputText id="size" value="#{bouncerController.selected.size}" title="#{bundle.CreateBouncerTitle_size}" required="true" requiredMessage="#{bundle.CreateBouncerRequired_size}"/>
                 </h:panelGrid>
                 <br />
                 <h:commandLink action="#{bouncerController.create}" value="#{bundle.CreateBouncerSaveLink}" />

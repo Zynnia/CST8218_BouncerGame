@@ -2,7 +2,15 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
       xmlns:h="http://xmlns.jcp.org/jsf/html">
+
+    <!--
+      Assignment 2: f:view applies the language chosen in LocaleBean to every
+      page that uses this template (the bouncer Create, Edit, List and View pages).
+      The language is picked with the selector on index.xhtml.
+    -->
+    <f:view locale="#{localeBean.locale}">
 
     <h:head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
@@ -19,4 +27,5 @@
         </p>
     </h:body>
 
+    </f:view>
 </html>
