@@ -35,21 +35,28 @@ import { createRoot} from 'react-dom/client'
 
 
 /*
- * App serves as the root component of the react page.
- * 
+ * App serves as the root component of the React page.
+ *
+ * It holds the list of bouncers in state, keeps that list up to date by
+ * polling the RESTful API, and passes the list to BouncerCanvas to be drawn.
  */
 function App() {
+    // Current list of bouncers retrieved from the RESTful API
     const [bouncers, setBouncers] = useState([]);
 
     /*
-     * Method loadBouncers() is used with useEffect to
-     * synchronize data from the internal system (database)
-     * 
-     * This method make a fetch request, in this case it will use a 
-     * GET api call to the bouncers endpoint to retrieve all current bouncers
-     * objects in the database
+     * Effect that runs once when App mounts. It loads the bouncers right
+     * away, then reloads them every second so the canvas follows the
+     * bouncers as the server updates their positions. The interval is
+     * cleared when App unmounts.
      */
     useEffect(() => {
+        /*
+         * loadBouncers() sends a GET request to the bouncers endpoint of the
+         * RESTful API to retrieve all bouncers currently in the database,
+         * and stores the result in the bouncers state.
+         * Errors (network failures or non-2xx responses) are logged to the console.
+         */
         async function loadBouncers() {
             try {
                 const response = await fetch("http://localhost:8080/CST8218-bouncergame2/resources/cst8218.huyn0126.bouncergame.brian.entity.bouncer/bouncers", {
@@ -58,11 +65,12 @@ function App() {
                     }
                 });
                 
-                //Verify if the api call was sucessful
+                // Check that the API call was successful (HTTP 2xx)
                 if (!response.ok) {
                     throw new Error(`HTTP ${response.status}`);
                 }
-                
+
+                // Parse the JSON array of bouncers and update state, which re-renders the canvas
                 const data = await response.json();
                 setBouncers(data);
 
@@ -80,8 +88,9 @@ function App() {
         // Cleanup when component unmounts
         return () => clearInterval(timerId);
 
-    }, []);
+    }, []); // Empty dependency array: run only once when App mounts
 
+    // Render the page heading and the canvas that draws the bouncers
     return (
        
 <div>
@@ -95,26 +104,29 @@ function App() {
 }
 
 /*
- * This function serves as a component to the React APP
- * it is responsible for drawing the canvas on to the React page
- * 
- * Takes as input a bouncers state
+ * BouncerCanvas is a child component of App. It is responsible for
+ * drawing the bouncers onto a canvas on the React page.
+ *
+ * @param bouncers the list of bouncers (from App's state) to draw
  */
 function BouncerCanvas({ bouncers }) {
+    // Reference to the <canvas> element so it can be drawn on directly
     const canvasRef = useRef(null);
 
 
-/*
- * Used to draw a list of bouncer objects on to the screen 
- */
+    /*
+     * Effect that redraws the canvas every time the bouncers list changes.
+     * Each bouncer is drawn as a blue square at (xPosition, yPosition)
+     * with a width and height equal to its size.
+     */
     useEffect(() => {
         const canvas = canvasRef.current;
         const ctx = canvas.getContext("2d");
 
-        // Clear canvas
+        // Clear the previous frame before drawing the new positions
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        // Draw each bouncer
+        // Draw each bouncer as a square
         bouncers.forEach((bouncer) => {
             ctx.fillStyle = "blue";
 
@@ -126,8 +138,9 @@ function BouncerCanvas({ bouncers }) {
             );
         });
 
-    }, [bouncers]);
+    }, [bouncers]); // Re-run whenever the bouncers list changes
 
+    // 500x500 canvas with a border to show the play area
     return (
         <canvas
             ref={canvasRef}
@@ -138,6 +151,7 @@ function BouncerCanvas({ bouncers }) {
     );
 }
 
+      // Mount the App component into the #root element of the page
       const container = document.getElementById('root');
       const root = createRoot(container);
       root.render(<App />);
