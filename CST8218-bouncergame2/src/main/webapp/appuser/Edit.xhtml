@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <!-- Assignment 2 - Mohammadreza Amiri: AppUser page merged from Lab 4.
+         Only users in AdmGroup can open the pages in /appuser (see web.xml).
+         Edits an account. The id is shown read-only. The password box starts
+         empty (the getter returns ""); leaving it empty keeps the old password. -->
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">#{bundle.EditAppUserTitle}</ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <p>#{bundle.AppUserLabel_id}: #{appUserController.selected.id}</p>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.AppUserLabel_userid}" for="userid"/>
+                    <h:inputText id="userid" value="#{appUserController.selected.userid}" required="true" requiredMessage="#{bundle.AppUserUseridRequired}"/>
+                    <h:outputLabel value="#{bundle.AppUserLabel_password}" for="password"/>
+                    <h:inputSecret id="password" value="#{appUserController.selected.password}" redisplay="false"/>
+                    <h:outputLabel value="#{bundle.AppUserLabel_groupname}" for="groupname"/>
+                    <h:selectOneMenu id="groupname" value="#{appUserController.selected.groupname}" required="true" requiredMessage="#{bundle.AppUserGroupRequired}">
+                        <f:selectItems value="#{appUserController.groups}"/>
+                    </h:selectOneMenu>
+                </h:panelGrid>
+                <p>#{bundle.AppUserEditPasswordHint}</p>
+                <h:commandLink action="#{appUserController.update}" value="#{bundle.AppUserSaveLink}"/>
+                <br /><br />
+                <h:link outcome="View" value="#{bundle.AppUserViewLink}"/>
+                <br /><br />
+                <h:commandLink action="#{appUserController.prepareList}" value="#{bundle.AppUserShowAllLink}" immediate="true"/>
+                <br /><br />
+                <h:link outcome="/index" value="#{bundle.AppUserIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+</html>
