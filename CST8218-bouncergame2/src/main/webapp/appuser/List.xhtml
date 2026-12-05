@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <!-- Assignment 2 - Mohammadreza Amiri: AppUser page merged from Lab 4.
+         Only users in AdmGroup can open the pages in /appuser (see web.xml).
+         Lists every account. The password column only says whether one is set;
+         the hash itself is never shown. -->
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">#{bundle.ListAppUserTitle}</ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form styleClass="jsfcrud_list_form">
+                <h:outputText value="#{bundle.ListAppUserEmpty}" rendered="#{empty appUserController.items}"/>
+                <h:dataTable value="#{appUserController.items}" var="item" rendered="#{not empty appUserController.items}"
+                             border="0" cellpadding="2" cellspacing="0" rowClasses="jsfcrud_odd_row,jsfcrud_even_row" rules="all" style="border:solid 1px">
+                    <h:column>
+                        <f:facet name="header">#{bundle.AppUserLabel_id}</f:facet>
+                        #{item.id}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">#{bundle.AppUserLabel_userid}</f:facet>
+                        #{item.userid}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">#{bundle.AppUserLabel_password}</f:facet>
+                        #{item.passwordSet ? bundle.AppUserPasswordSet : bundle.AppUserPasswordNotSet}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">#{bundle.AppUserLabel_groupname}</f:facet>
+                        #{item.groupname}
+                    </h:column>
+                    <h:column>
+                        <h:commandLink action="#{appUserController.prepareView(item)}" value="#{bundle.AppUserViewLink}"/>
+                        <h:outputText value=" "/>
+                        <h:commandLink action="#{appUserController.prepareEdit(item)}" value="#{bundle.AppUserEditLink}"/>
+                        <h:outputText value=" "/>
+                        <h:commandLink action="#{appUserController.destroy(item)}" value="#{bundle.AppUserDestroyLink}"
+                                       onclick="return confirm('#{bundle.AppUserConfirmDelete}');"/>
+                    </h:column>
+                </h:dataTable>
+                <br />
+                <h:commandLink action="#{appUserController.prepareCreate}" value="#{bundle.AppUserCreateLink}"/>
+                <br /><br />
+                <h:link outcome="/index" value="#{bundle.AppUserIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+</html>
