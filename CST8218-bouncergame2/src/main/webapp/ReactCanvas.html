@@ -34,6 +34,9 @@ import React, {useEffect,useState, StrictMode, useRef } from 'react';
 import { createRoot} from 'react-dom/client'
 
 
+// Base URL of the Bouncer RESTful API
+const API_BASE = "resources/cst8218.huyn0126.bouncergame.brian.entity.bouncer";
+
 /*
  * App serves as the root component of the React page.
  *
@@ -45,7 +48,7 @@ import { createRoot} from 'react-dom/client'
 function App() {
     // Current list of bouncers retrieved from the RESTful API
     const [bouncers, setBouncers] = useState([]);
-
+    
     // Copy of the bouncer being edited (null when the edit form is hidden).
     // Kept separate from bouncers so the one-second refresh does not
     // overwrite what the user is typing.
@@ -112,7 +115,7 @@ function App() {
         try {
             // PUT to /{id} replaces the bouncer with the matching id
             const response = await fetch(
-                `http://localhost:8080/CST8218-bouncergame2/resources/cst8218.huyn0126.bouncergame.brian.entity.bouncer/${draft.id}`,
+                `${API_BASE}/${draft.id}`,
                 {
                     method: "PUT",
                     headers: {
@@ -158,7 +161,7 @@ function App() {
          */
         async function loadBouncers() {
             try {
-                const response = await fetch("http://localhost:8080/CST8218-bouncergame2/resources/cst8218.huyn0126.bouncergame.brian.entity.bouncer/bouncers", {
+                const response = await fetch(`${API_BASE}/bouncers`, {
                     headers: {
                         Accept: "application/json"
                     }
