@@ -90,14 +90,42 @@ function App() {
 
     }, []); // Empty dependency array: run only once when App mounts
 
-    // Render the page heading and the canvas that draws the bouncers
+    /*
+     * Render the page heading, the canvas that animates the bouncers, and a
+     * table listing the position and size of each bouncer. Both the canvas
+     * and the table use the same bouncers state, so they update together.
+     */
     return (
        
 <div>
     <h1>Bouncer Simulation</h1>
 
         <BouncerCanvas bouncers={bouncers} />
-    
+     
+        {/* Table displaying the position and size information for the list of bouncers */}
+        <table border="1" cellPadding="10">
+            {/* Column headings */}
+            <thead>
+                <tr>
+                    <th>X Position</th>
+                    <th>Y Position</th>
+                    <th>Size</th>
+                </tr>
+            </thead>
+
+            {/*
+              * One BouncerRow per bouncer. The bouncer's database id is used
+              * as the key so React can track each row between refreshes.
+              */}
+            <tbody>
+                {bouncers.map((record) => (
+                    <BouncerRow
+                        key={record.id}
+                        bouncer={record}
+                    />
+                ))}
+            </tbody>
+        </table>
         </div>
     );
     
@@ -151,6 +179,27 @@ function BouncerCanvas({ bouncers }) {
     );
 }
 
+/*
+ * BouncerRow is a child component of App. It renders one row of the
+ * bouncer table, showing a single bouncer's x position, y position and size.
+ *
+ * @param props.bouncer the bouncer to display in this row
+ */
+function BouncerRow(props) {
+        // The bouncer object passed in from App
+        const bouncer = props.bouncer;
+
+        // One table cell for each field displayed
+        return (
+          <tr>
+            <td>{bouncer.xPosition}</td>
+            <td>{bouncer.yPosition}</td>
+            <td>{bouncer.size}</td>
+
+            </tr>
+            
+        );
+      }
       // Mount the App component into the #root element of the page
       const container = document.getElementById('root');
       const root = createRoot(container);
