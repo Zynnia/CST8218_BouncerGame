@@ -61,6 +61,19 @@ public class BouncerController implements Serializable {
         return jpaController;
     }
 
+    /**
+     * Assignment 2: gets the message bundle in the language selected by the user.
+     * ResourceBundle.getBundle("/Bundle") on its own uses the server's default
+     * language, so messages would always be in English. Getting the bundle
+     * registered as "bundle" in faces-config.xml through JSF uses the current
+     * view's locale instead (set by f:view from LocaleBean).
+     * @return the Bundle resource bundle for the current locale
+     */
+    private ResourceBundle getBundle() {
+        FacesContext context = FacesContext.getCurrentInstance();
+        return context.getApplication().getResourceBundle(context, "bundle");
+    }
+
     public PaginationHelper getPagination() {
         if (pagination == null) {
             pagination = new PaginationHelper(10) {
@@ -99,10 +112,10 @@ public class BouncerController implements Serializable {
     public String create() {
         try {
             getJpaController().create(current);
-            JsfUtil.addSuccessMessage(ResourceBundle.getBundle("/Bundle").getString("BouncerCreated"));
+            JsfUtil.addSuccessMessage(getBundle().getString("BouncerCreated"));
             return prepareCreate();
         } catch (Exception e) {
-            JsfUtil.addErrorMessage(e, ResourceBundle.getBundle("/Bundle").getString("PersistenceErrorOccured"));
+            JsfUtil.addErrorMessage(e, getBundle().getString("PersistenceErrorOccured"));
             return null;
         }
     }
@@ -116,10 +129,10 @@ public class BouncerController implements Serializable {
     public String update() {
         try {
             getJpaController().edit(current);
-            JsfUtil.addSuccessMessage(ResourceBundle.getBundle("/Bundle").getString("BouncerUpdated"));
+            JsfUtil.addSuccessMessage(getBundle().getString("BouncerUpdated"));
             return "View";
         } catch (Exception e) {
-            JsfUtil.addErrorMessage(e, ResourceBundle.getBundle("/Bundle").getString("PersistenceErrorOccured"));
+            JsfUtil.addErrorMessage(e, getBundle().getString("PersistenceErrorOccured"));
             return null;
         }
     }
@@ -149,9 +162,9 @@ public class BouncerController implements Serializable {
     private void performDestroy() {
         try {
             getJpaController().destroy(current.getId());
-            JsfUtil.addSuccessMessage(ResourceBundle.getBundle("/Bundle").getString("BouncerDeleted"));
+            JsfUtil.addSuccessMessage(getBundle().getString("BouncerDeleted"));
         } catch (Exception e) {
-            JsfUtil.addErrorMessage(e, ResourceBundle.getBundle("/Bundle").getString("PersistenceErrorOccured"));
+            JsfUtil.addErrorMessage(e, getBundle().getString("PersistenceErrorOccured"));
         }
     }
 

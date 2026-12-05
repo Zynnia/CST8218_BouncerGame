@@ -76,3 +76,6 @@ out/
 .DS_Store
 
 Thumbs.db
+# NetBeans page-flow editor data
+
+faces-config.NavData
