@@ -11,6 +11,9 @@
         <br />
         <h:link outcome="/bouncer/List" value="Show All Bouncer Items"/>
         <br />
+        <!-- Assignment 2: link to the React page that animates the bouncers (ReactCanvas.html) -->
+        <a href="ReactCanvas.html">Go to Assignment 2</a>
+        <br />
         <!-- Assignment 2 - Mohammadreza Amiri: link to the AppUser pages.
              Only AdmGroup can open them; other users get 403 Forbidden (see web.xml).
              prepareList reloads the accounts before showing them. -->
@@ -18,6 +21,5 @@
             <h:commandLink action="#{appUserController.prepareList}" value="#{bundle.AppUserIndexAdminLink}"/>
         </h:form>
     </h:body>
-
 
 </html>
