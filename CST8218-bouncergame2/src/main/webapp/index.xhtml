@@ -10,6 +10,13 @@
         Hello from Facelets
         <br />
         <h:link outcome="/bouncer/List" value="Show All Bouncer Items"/>
+        <br />
+        <!-- Assignment 2 - Mohammadreza Amiri: link to the AppUser pages.
+             Only AdmGroup can open them; other users get 403 Forbidden (see web.xml).
+             prepareList reloads the accounts before showing them. -->
+        <h:form id="appUserForm">
+            <h:commandLink action="#{appUserController.prepareList}" value="#{bundle.AppUserIndexAdminLink}"/>
+        </h:form>
     </h:body>
 
 

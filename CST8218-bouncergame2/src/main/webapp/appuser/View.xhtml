@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <!-- Assignment 2 - Mohammadreza Amiri: AppUser page merged from Lab 4.
+         Only users in AdmGroup can open the pages in /appuser (see web.xml).
+         Read-only details of the selected account. -->
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">#{bundle.ViewAppUserTitle}</ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.AppUserLabel_id}:"/>
+                    <h:outputText value="#{appUserController.selected.id}"/>
+                    <h:outputText value="#{bundle.AppUserLabel_userid}:"/>
+                    <h:outputText value="#{appUserController.selected.userid}"/>
+                    <h:outputText value="#{bundle.AppUserLabel_password}:"/>
+                    <h:outputText value="#{appUserController.selected.passwordSet ? bundle.AppUserPasswordSet : bundle.AppUserPasswordNotSet}"/>
+                    <h:outputText value="#{bundle.AppUserLabel_groupname}:"/>
+                    <h:outputText value="#{appUserController.selected.groupname}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{appUserController.prepareEdit(appUserController.selected)}" value="#{bundle.AppUserEditLink}"/>
+                <br /><br />
+                <h:commandLink action="#{appUserController.destroy(appUserController.selected)}" value="#{bundle.AppUserDestroyLink}"
+                               onclick="return confirm('#{bundle.AppUserConfirmDelete}');"/>
+                <br /><br />
+                <h:commandLink action="#{appUserController.prepareList}" value="#{bundle.AppUserShowAllLink}"/>
+                <br /><br />
+                <h:link outcome="/index" value="#{bundle.AppUserIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+</html>
