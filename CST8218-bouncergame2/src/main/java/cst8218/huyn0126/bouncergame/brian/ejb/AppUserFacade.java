@@ -47,4 +47,18 @@ public class AppUserFacade extends AbstractFacade<AppUser> {
                 .getResultList();
         return ids.stream().anyMatch(id -> !id.equals(excludeId));
     }
+
+    /**
+     * Counts the accounts in the given security group. Used at startup to
+     * check whether at least one administrator exists.
+     *
+     * @param groupname the group to count, e.g. AdmGroup
+     * @return the number of accounts in that group
+     */
+    public long countByGroup(String groupname) {
+        return em.createQuery(
+                "SELECT COUNT(u) FROM AppUser u WHERE u.groupname = :groupname", Long.class)
+                .setParameter("groupname", groupname)
+                .getSingleResult();
+    }
 }

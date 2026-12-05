@@ -70,11 +70,22 @@ public class AppUserController implements Serializable {
 
     /**
      * Navigates to the List page with fresh data.
-     * @return outcome of the List page
+     *
+     * Uses a redirect, not a forward. Security constraints in web.xml are
+     * only checked on the URL the browser asks for, and a forward from
+     * index.xhtml would show the AdmGroup-only list to any JSFGroup user.
+     * With faces-redirect the browser requests /faces/appuser/List.xhtml
+     * itself, so non-admins get 403 Forbidden.
+     *
+     * Messages are kept in the flash so "User was successfully deleted"
+     * still shows after the redirect from destroy().
+     *
+     * @return outcome of the List page, as a redirect
      */
     public String prepareList() {
         items = null;
-        return "/appuser/List";
+        FacesContext.getCurrentInstance().getExternalContext().getFlash().setKeepMessages(true);
+        return "/appuser/List?faces-redirect=true";
     }
 
     /**

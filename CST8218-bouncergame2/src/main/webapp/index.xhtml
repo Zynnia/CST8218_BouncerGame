@@ -11,8 +11,12 @@
         <br />
         <h:link outcome="/bouncer/List" value="Show All Bouncer Items"/>
         <br />
-        <!-- Assignment 2: link to the React page that animates the bouncers (ReactCanvas.html) -->
-        <a href="ReactCanvas.html">Go to Assignment 2</a>
+        <!-- Assignment 2: link to the React page that animates the bouncers (ReactCanvas.html).
+             The path starts from the context root so it works whether this page was
+             opened as /CST8218-bouncergame2/ or /CST8218-bouncergame2/faces/index.xhtml.
+             A relative link from the second one would point to /faces/ReactCanvas.html,
+             and the Faces Servlet cannot render a plain .html file. -->
+        <a href="#{request.contextPath}/ReactCanvas.html">Go to Assignment 2</a>
         <br />
         <!-- Assignment 2 - Mohammadreza Amiri: link to the AppUser pages.
              Only AdmGroup can open them; other users get 403 Forbidden (see web.xml).
