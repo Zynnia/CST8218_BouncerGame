@@ -38,11 +38,110 @@ import { createRoot} from 'react-dom/client'
  * App serves as the root component of the React page.
  *
  * It holds the list of bouncers in state, keeps that list up to date by
- * polling the RESTful API, and passes the list to BouncerCanvas to be drawn.
+ * polling the RESTful API, and passes the list to BouncerCanvas to be drawn
+ * and to the table to be displayed. It also manages the edit form used to
+ * make changes to a bouncer.
  */
 function App() {
     // Current list of bouncers retrieved from the RESTful API
     const [bouncers, setBouncers] = useState([]);
+
+    // Copy of the bouncer being edited (null when the edit form is hidden).
+    // Kept separate from bouncers so the one-second refresh does not
+    // overwrite what the user is typing.
+    const [draft, setDraft] = useState(null);
+
+    /*
+     * Called when the Edit button on a table row is clicked.
+     * Copies the selected bouncer into draft, which shows the edit form.
+     *
+     * @param bouncer the bouncer selected for editing
+     */
+    function handleEdit(bouncer) {
+        setDraft({ ...bouncer });
+    }
+
+    /*
+     * Updates the x position in the draft as the user types.
+     *
+     * @param event the change event from the X Position input
+     */
+    function handleXPosition(event) {
+        setDraft({
+            ...draft,
+            xPosition: event.target.value
+        });
+    }
+
+    /*
+     * Updates the y position in the draft as the user types.
+     *
+     * @param event the change event from the Y Position input
+     */
+    function handleYPosition(event) {
+        setDraft({
+            ...draft,
+            yPosition: event.target.value
+        });
+    }
+
+    /*
+     * Updates the size in the draft as the user types.
+     *
+     * @param event the change event from the Size input
+     */
+    function handleSizeChange(event) {
+        setDraft({
+            ...draft,
+            size: event.target.value
+        });
+    }
+
+    /*
+     * Called when the edit form is submitted. Sends a PUT request to the
+     * RESTful API to replace the bouncer with the values in the draft,
+     * then hides the form if the update succeeded.
+     * Errors (network failures or non-2xx responses) are logged to the console.
+     *
+     * @param event the form submit event
+     */
+    async function handleSubmit(event) {
+        // Stop the browser from reloading the page on form submit
+        event.preventDefault();
+
+        try {
+            // PUT to /{id} replaces the bouncer with the matching id
+            const response = await fetch(
+                `http://localhost:8080/CST8218-bouncergame2/resources/cst8218.huyn0126.bouncergame.brian.entity.bouncer/${draft.id}`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    // Inputs give text, so convert the edited fields to numbers before sending
+                    body: JSON.stringify({
+                        ...draft,
+                        xPosition: Number(draft.xPosition),
+                        yPosition: Number(draft.yPosition),
+                        size: Number(draft.size)
+                    })
+                }
+            );
+
+            // Check that the update was successful (HTTP 2xx)
+            if (!response.ok) {
+                throw new Error(`Save failed: ${response.status}`);
+            }
+
+            console.log("Bouncer updated successfully!");
+
+            // Hide the edit form; the next refresh will show the new values
+            setDraft(null);
+
+        } catch (error) {
+            console.error("Error updating bouncer:", error);
+        }
+    }
 
     /*
      * Effect that runs once when App mounts. It loads the bouncers right
@@ -64,7 +163,7 @@ function App() {
                         Accept: "application/json"
                     }
                 });
-                
+
                 // Check that the API call was successful (HTTP 2xx)
                 if (!response.ok) {
                     throw new Error(`HTTP ${response.status}`);
@@ -91,44 +190,111 @@ function App() {
     }, []); // Empty dependency array: run only once when App mounts
 
     /*
-     * Render the page heading, the canvas that animates the bouncers, and a
-     * table listing the position and size of each bouncer. Both the canvas
-     * and the table use the same bouncers state, so they update together.
+     * Render the page heading, then a three-column layout containing the
+     * canvas that animates the bouncers, a table listing the position and
+     * size of each bouncer, and (while a bouncer is being edited) the edit
+     * form. The canvas and the table use the same bouncers state, so they
+     * update together.
      */
     return (
-       
-<div>
-    <h1>Bouncer Simulation</h1>
+        <div>
+            <h1>Bouncer Simulation</h1>
 
-        <BouncerCanvas bouncers={bouncers} />
-     
-        {/* Table displaying the position and size information for the list of bouncers */}
-        <table border="1" cellPadding="10">
-            {/* Column headings */}
-            <thead>
-                <tr>
-                    <th>X Position</th>
-                    <th>Y Position</th>
-                    <th>Size</th>
-                </tr>
-            </thead>
+            {/* Three equal columns: canvas, table, edit form */}
+            <div style={{
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr 1fr",
+                gap: "20px",
+                alignItems: "start"
+            }}>
+                <BouncerCanvas bouncers={bouncers} />
 
-            {/*
-              * One BouncerRow per bouncer. The bouncer's database id is used
-              * as the key so React can track each row between refreshes.
-              */}
-            <tbody>
-                {bouncers.map((record) => (
-                    <BouncerRow
-                        key={record.id}
-                        bouncer={record}
-                    />
-                ))}
-            </tbody>
-        </table>
+                {/* Table displaying the position and size information for the list of bouncers */}
+                <table border="1" cellPadding="10">
+                    {/* Column headings */}
+                    <thead>
+                        <tr>
+                            <th>X Position</th>
+                            <th>Y Position</th>
+                            <th>Size</th>
+                            <th> Edit </th>
+                        </tr>
+                    </thead>
+
+                    {/*
+                      * One BouncerRow per bouncer. The bouncer's database id is used
+                      * as the key so React can track each row between refreshes.
+                      * handleEdit is passed down so each row's Edit button can open the form.
+                      */}
+                    <tbody>
+                        {bouncers.map((record) => (
+                            <BouncerRow
+                                key={record.id}
+                                bouncer={record}
+                                onEdit={handleEdit}
+                            />
+                        ))}
+                    </tbody>
+                </table>
+
+                {/* Edit form, only shown while a bouncer is selected (draft is not null) */}
+                {draft && (
+                    <div>
+                        <h2>Edit Bouncer</h2>
+
+                        <form onSubmit={handleSubmit}>
+                            {/* Each input shows the draft value and updates it as the user types */}
+                            <div>
+                                <label> X Position</label>
+
+                                <input
+                                    type="number"
+                                    value={draft.xPosition}
+                                    onChange={handleXPosition}
+                                    required
+                                />
+                            </div>
+
+                            <div>
+                                <label>Y Position</label>
+
+                                <input
+                                    type="number"
+                                    value={draft.yPosition}
+                                    onChange={handleYPosition}
+                                    required
+                                />
+                            </div>
+
+                            <div>
+                                <label>Size</label>
+
+                                <input
+                                    type="number"
+                                    value={draft.size}
+                                    onChange={handleSizeChange}
+                                    required
+                                />
+                            </div>
+
+                            {/* Submits the form, which calls handleSubmit */}
+                            <button type="submit">
+                                Submit
+                            </button>
+
+                            {/*
+                              * Clears the draft to hide the form without saving.
+                              * type="button" stops it from submitting the form.
+                              */}
+                            <button type="button" onClick={() => setDraft(null)}>
+                                Cancel
+                            </button>
+                        </form>
+                    </div>
+                )}
+            </div>
         </div>
     );
-    
 }
 
 /*
@@ -181,25 +347,34 @@ function BouncerCanvas({ bouncers }) {
 
 /*
  * BouncerRow is a child component of App. It renders one row of the
- * bouncer table, showing a single bouncer's x position, y position and size.
+ * bouncer table, showing a single bouncer's x position, y position and size,
+ * plus an Edit button for that bouncer.
  *
  * @param props.bouncer the bouncer to display in this row
+ * @param props.onEdit function from App called with this bouncer when Edit is clicked
  */
 function BouncerRow(props) {
-        // The bouncer object passed in from App
-        const bouncer = props.bouncer;
+    // The bouncer object passed in from App
+    const bouncer = props.bouncer;
 
-        // One table cell for each field displayed
-        return (
-          <tr>
+    // One table cell for each field displayed, plus the Edit button
+    return (
+        <tr>
             <td>{bouncer.xPosition}</td>
             <td>{bouncer.yPosition}</td>
             <td>{bouncer.size}</td>
-
-            </tr>
-            
-        );
-      }
+            <td>
+                {/* Opens the edit form for this bouncer */}
+                <button
+                    type="button"
+                    onClick={() => props.onEdit(bouncer)}
+                >
+                    Edit
+                </button>
+            </td>
+        </tr>
+    );
+}
       // Mount the App component into the #root element of the page
       const container = document.getElementById('root');
       const root = createRoot(container);
