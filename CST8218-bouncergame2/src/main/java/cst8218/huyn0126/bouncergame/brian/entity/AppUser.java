@@ -155,11 +155,20 @@ public class AppUser implements Serializable {
         this.groupname = groupname;
     }
 
+    /**
+     * Hash code based on the id, so it matches equals().
+     * @return hash code of the id, or 0 for an account not saved yet
+     */
     @Override
     public int hashCode() {
         return id != null ? id.hashCode() : 0;
     }
 
+    /**
+     * Two accounts are equal when they have the same id.
+     * @param object the object to compare with
+     * @return true if object is an AppUser with the same id
+     */
     @Override
     public boolean equals(Object object) {
         if (!(object instanceof AppUser)) {
@@ -169,6 +178,10 @@ public class AppUser implements Serializable {
         return (this.id != null || other.id == null) && (this.id == null || this.id.equals(other.id));
     }
 
+    /**
+     * Text used in logs. The password entry is left out on purpose.
+     * @return the class name, id and user ID
+     */
     @Override
     public String toString() {
         return "cst8218.huyn0126.bouncergame.brian.entity.AppUser[ id=" + id + ", userid=" + userid + " ]";

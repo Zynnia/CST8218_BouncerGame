@@ -1,4 +1,12 @@
 <!DOCTYPE html>
+<!--
+  Assignment 2 - Brian Student ID: 041165733
+
+  React page that animates the bouncers and lets the user edit them.
+  It reads and updates the bouncers through the RESTful API (/resources),
+  so the user must log in as APIGroup or AdmGroup. A JSFGroup user can open
+  the page, but every API call gets 403 Forbidden, so no bouncers are shown.
+-->
 <html>
   <head>
     <meta charset="UTF-8" />
@@ -7,17 +15,15 @@
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
 
     <!--
- 
-This setup is not suitable for production. -->
-
-<!--
- 
-Only use it in development! -->
-
+      React, ReactDOM and Babel are loaded from CDNs, and Babel compiles the
+      JSX below in the browser. This setup is simple, but too slow for
+      production: use it in development only.
+    -->
 <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
 <script async src="https://ga.jspm.io/npm:es-module-shims@1.7.0/dist/es-module-shims.js"></script>
 
+<!-- Tells the browser where to load the 'react' and 'react-dom/client' modules imported below -->
 <script type="importmap">
 {"imports": {
 "react": "https://esm.sh/react?dev",
@@ -26,15 +32,15 @@ Only use it in development! -->
   </head>
   <body>
     <div id="root"></div>
+   <!-- The React code. Babel compiles it (text/babel), and data-type="module" lets it use import -->
    <script type="text/babel" data-type="module" >
-       
 
 import React, {useEffect,useState, StrictMode, useRef } from 'react';
 
 import { createRoot} from 'react-dom/client'
 
-
-// Base URL of the Bouncer RESTful API
+// Base URL of the Bouncer RESTful API. It is relative, so it works under any
+// server name and context root, as long as this page stays in the web root.
 const API_BASE = "resources/cst8218.huyn0126.bouncergame.brian.entity.bouncer";
 
 /*
@@ -48,7 +54,7 @@ const API_BASE = "resources/cst8218.huyn0126.bouncergame.brian.entity.bouncer";
 function App() {
     // Current list of bouncers retrieved from the RESTful API
     const [bouncers, setBouncers] = useState([]);
-    
+
     // Copy of the bouncer being edited (null when the edit form is hidden).
     // Kept separate from bouncers so the one-second refresh does not
     // overwrite what the user is typing.
@@ -309,7 +315,6 @@ function App() {
 function BouncerCanvas({ bouncers }) {
     // Reference to the <canvas> element so it can be drawn on directly
     const canvasRef = useRef(null);
-
 
     /*
      * Effect that redraws the canvas every time the bouncers list changes.
