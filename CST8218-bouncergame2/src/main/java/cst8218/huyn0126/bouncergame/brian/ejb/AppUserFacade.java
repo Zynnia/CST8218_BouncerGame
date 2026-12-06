@@ -18,14 +18,22 @@ import java.util.List;
 @Stateless
 public class AppUserFacade extends AbstractFacade<AppUser> {
 
+    //Entity manager for bouncer_persistence_unit, injected by the container
     @PersistenceContext(unitName = "bouncer_persistence_unit")
     private EntityManager em;
 
+    /**
+     * Gives AbstractFacade the entity manager it uses for the CRUD methods.
+     * @return the entity manager for bouncer_persistence_unit
+     */
     @Override
     protected EntityManager getEntityManager() {
         return em;
     }
 
+    /**
+     * Tells AbstractFacade that this facade works with AppUser entities.
+     */
     public AppUserFacade() {
         super(AppUser.class);
     }
