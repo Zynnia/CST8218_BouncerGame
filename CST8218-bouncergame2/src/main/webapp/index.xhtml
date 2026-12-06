@@ -19,7 +19,7 @@
           The choice is kept for the session, so the other JSF pages use it too.
         -->
         <h:form id="languageForm">
-            <h:selectOneMenu value="#{localeBean.language}"
+            <h:selectOneMenu id="language" value="#{localeBean.language}"
                              onchange="this.form.submit()">
                 <f:selectItem itemValue="en" itemLabel="English"/>
                 <f:selectItem itemValue="fr" itemLabel="Français"/>
@@ -28,7 +28,8 @@
         <br />
         Hello from Facelets
         <br />
-        <h:link outcome="/bouncer/List" value="Show All Bouncer Items"/>
+        <!-- Assignment 2 - Brian: fixed ids (here, languageForm:language and bouncerListLink) let the Selenium tests find these elements -->
+        <h:link id="bouncerListLink" outcome="/bouncer/List" value="Show All Bouncer Items"/>
         <br />
         <!-- Assignment 2: link to the React page that animates the bouncers (ReactCanvas.html).
              The path starts from the context root so it works whether this page was

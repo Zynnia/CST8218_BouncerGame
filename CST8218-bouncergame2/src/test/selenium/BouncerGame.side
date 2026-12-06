@@ -1,0 +1,1017 @@
+{
+  "id": "a35a494b-e7f6-4db9-8fff-562156776e97",
+  "version": "2.0",
+  "name": "BouncerGame",
+  "url": "http://localhost:8080/CST8218-bouncergame2/",
+  "tests": [{
+    "id": "4d1ba2f0-2f0e-46e8-99fb-4f6dd514eb9d",
+    "name": "Login",
+    "commands": [{
+      "id": "1f20f935-e4d2-4c41-b74c-ee6af652a655",
+      "comment": "Helper Test, Log into JSF account. Run every test",
+      "command": "open",
+      "target": "http://JSF:JSF@localhost:8080/CST8218-bouncergame2/faces/bouncer/List.xhtml",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "bcd06dce-900b-4e6c-9e17-a3bc3cf1b160",
+      "comment": "Verify Title of List Page",
+      "command": "assertText",
+      "target": "css=h1",
+      "targets": [
+        ["css=h1", "css:finder"],
+        ["xpath=//h1", "xpath:position"],
+        ["xpath=//h1[contains(.,'List')]", "xpath:innerText"]
+      ],
+      "value": "List"
+    }, {
+      "id": "655de4db-1480-4b78-9208-744280c2d3d5",
+      "comment": "Check if Create New Bouncer is visible",
+      "command": "assertText",
+      "target": "id=listForm:createLink",
+      "targets": [
+        ["id=listForm:createLink", "id"],
+        ["linkText=Create New Bouncer", "linkText"],
+        ["css=#listForm\\3A createLink", "css:finder"],
+        ["xpath=//a[contains(text(),'Create New Bouncer')]", "xpath:link"],
+        ["xpath=//a[@id='listForm:createLink']", "xpath:attributes"],
+        ["xpath=//form[@id='listForm']/a[2]", "xpath:idRelative"],
+        ["xpath=(//a[contains(@href, '#')])[32]", "xpath:href"],
+        ["xpath=//form/a[2]", "xpath:position"],
+        ["xpath=//a[contains(.,'Create New Bouncer')]", "xpath:innerText"]
+      ],
+      "value": "Create New Bouncer"
+    }]
+  }, {
+    "id": "96b4e1c2-ea9d-45d2-a6c0-f48f24dd1f21",
+    "name": "CreateBouncer",
+    "commands": [{
+      "id": "b06bbbe0-7116-4f6f-a3d8-596f71df944e",
+      "comment": "Login into JSF User",
+      "command": "run",
+      "target": "Login",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "1917ad8d-7da4-4d9a-9ea6-0d5c272b06f5",
+      "comment": "",
+      "command": "click",
+      "target": "id=listForm:createLink",
+      "targets": [
+        ["id=listForm:createLink", "id"],
+        ["linkText=Create New Bouncer", "linkText"],
+        ["css=#listForm\\3A createLink", "css:finder"],
+        ["xpath=//a[contains(text(),'Create New Bouncer')]", "xpath:link"],
+        ["xpath=//a[@id='listForm:createLink']", "xpath:attributes"],
+        ["xpath=//form[@id='listForm']/a[2]", "xpath:idRelative"],
+        ["xpath=(//a[contains(@href, '#')])[32]", "xpath:href"],
+        ["xpath=//form/a[2]", "xpath:position"],
+        ["xpath=//a[contains(.,'Create New Bouncer')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "832385b9-a9f1-468c-b40e-bf5dbad2e9f8",
+      "comment": "Wait for page to be editable",
+      "command": "waitForElementEditable",
+      "target": "id=createForm:xPosition",
+      "targets": [
+        ["id=createForm:xPosition", "id"],
+        ["name=createForm:xPosition", "name"],
+        ["css=#createForm\\3AxPosition", "css:finder"],
+        ["xpath=//input[@id='createForm:xPosition']", "xpath:attributes"],
+        ["xpath=//form[@id='createForm']/table/tbody/tr/td[2]/input", "xpath:idRelative"],
+        ["xpath=//td[2]/input", "xpath:position"]
+      ],
+      "value": "30000"
+    }, {
+      "id": "2b7e594f-8c58-458e-88e4-0e8f320291ce",
+      "comment": "",
+      "command": "click",
+      "target": "id=createForm:xPosition",
+      "targets": [
+        ["id=createForm:xPosition", "id"],
+        ["name=createForm:xPosition", "name"],
+        ["css=#createForm\\3AxPosition", "css:finder"],
+        ["xpath=//input[@id='createForm:xPosition']", "xpath:attributes"],
+        ["xpath=//form[@id='createForm']/table/tbody/tr/td[2]/input", "xpath:idRelative"],
+        ["xpath=//td[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "97b60614-a84a-4f64-9496-0c79401bfa6e",
+      "comment": "",
+      "command": "type",
+      "target": "id=createForm:xPosition",
+      "targets": [
+        ["id=createForm:xPosition", "id"],
+        ["name=createForm:xPosition", "name"],
+        ["css=#createForm\\3AxPosition", "css:finder"],
+        ["xpath=//input[@id='createForm:xPosition']", "xpath:attributes"],
+        ["xpath=//form[@id='createForm']/table/tbody/tr/td[2]/input", "xpath:idRelative"],
+        ["xpath=//td[2]/input", "xpath:position"]
+      ],
+      "value": "100"
+    }, {
+      "id": "fa2e730a-7a78-4a9e-a8b1-1dd7c8e2bf8a",
+      "comment": "",
+      "command": "click",
+      "target": "id=createForm:yPosition",
+      "targets": [
+        ["id=createForm:yPosition", "id"],
+        ["name=createForm:yPosition", "name"],
+        ["css=#createForm\\3AyPosition", "css:finder"],
+        ["xpath=//input[@id='createForm:yPosition']", "xpath:attributes"],
+        ["xpath=//form[@id='createForm']/table/tbody/tr[2]/td[2]/input", "xpath:idRelative"],
+        ["xpath=//tr[2]/td[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "92d556ff-9a19-48bd-abeb-4f5db67a3a4b",
+      "comment": "",
+      "command": "type",
+      "target": "id=createForm:yPosition",
+      "targets": [
+        ["id=createForm:yPosition", "id"],
+        ["name=createForm:yPosition", "name"],
+        ["css=#createForm\\3AyPosition", "css:finder"],
+        ["xpath=//input[@id='createForm:yPosition']", "xpath:attributes"],
+        ["xpath=//form[@id='createForm']/table/tbody/tr[2]/td[2]/input", "xpath:idRelative"],
+        ["xpath=//tr[2]/td[2]/input", "xpath:position"]
+      ],
+      "value": "100"
+    }, {
+      "id": "d5abb153-33b2-4054-9c60-92818c34e1ce",
+      "comment": "",
+      "command": "click",
+      "target": "id=createForm:ySpeed",
+      "targets": [
+        ["id=createForm:ySpeed", "id"],
+        ["name=createForm:ySpeed", "name"],
+        ["css=#createForm\\3AySpeed", "css:finder"],
+        ["xpath=//input[@id='createForm:ySpeed']", "xpath:attributes"],
+        ["xpath=//form[@id='createForm']/table/tbody/tr[3]/td[2]/input", "xpath:idRelative"],
+        ["xpath=//tr[3]/td[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "671d473c-29ab-40a5-ab3e-c52111653a74",
+      "comment": "",
+      "command": "type",
+      "target": "id=createForm:ySpeed",
+      "targets": [
+        ["id=createForm:ySpeed", "id"],
+        ["name=createForm:ySpeed", "name"],
+        ["css=#createForm\\3AySpeed", "css:finder"],
+        ["xpath=//input[@id='createForm:ySpeed']", "xpath:attributes"],
+        ["xpath=//form[@id='createForm']/table/tbody/tr[3]/td[2]/input", "xpath:idRelative"],
+        ["xpath=//tr[3]/td[2]/input", "xpath:position"]
+      ],
+      "value": "0"
+    }, {
+      "id": "31f74cd0-911f-4d20-aa35-dea9a513adc2",
+      "comment": "",
+      "command": "click",
+      "target": "id=createForm:size",
+      "targets": [
+        ["id=createForm:size", "id"],
+        ["name=createForm:size", "name"],
+        ["css=#createForm\\3Asize", "css:finder"],
+        ["xpath=//input[@id='createForm:size']", "xpath:attributes"],
+        ["xpath=//form[@id='createForm']/table/tbody/tr[4]/td[2]/input", "xpath:idRelative"],
+        ["xpath=//tr[4]/td[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "13390d75-28d3-4219-9c6b-71c836625c1c",
+      "comment": "",
+      "command": "type",
+      "target": "id=createForm:size",
+      "targets": [
+        ["id=createForm:size", "id"],
+        ["name=createForm:size", "name"],
+        ["css=#createForm\\3Asize", "css:finder"],
+        ["xpath=//input[@id='createForm:size']", "xpath:attributes"],
+        ["xpath=//form[@id='createForm']/table/tbody/tr[4]/td[2]/input", "xpath:idRelative"],
+        ["xpath=//tr[4]/td[2]/input", "xpath:position"]
+      ],
+      "value": "20"
+    }, {
+      "id": "98354790-e401-4e01-88d5-876988b436ef",
+      "comment": "",
+      "command": "click",
+      "target": "id=createForm:saveLink",
+      "targets": [
+        ["id=createForm:saveLink", "id"],
+        ["linkText=Save", "linkText"],
+        ["css=#createForm\\3AsaveLink", "css:finder"],
+        ["xpath=//a[contains(text(),'Save')]", "xpath:link"],
+        ["xpath=//a[@id='createForm:saveLink']", "xpath:attributes"],
+        ["xpath=//form[@id='createForm']/a", "xpath:idRelative"],
+        ["xpath=//a[contains(@href, '#')]", "xpath:href"],
+        ["xpath=//a", "xpath:position"],
+        ["xpath=//a[contains(.,'Save')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "6d0287ee-17bf-4f53-bd53-34ab76c5160c",
+      "comment": "Check success message",
+      "command": "assertText",
+      "target": "css=table:nth-child(1) td",
+      "targets": [
+        ["css=table:nth-child(1) td", "css:finder"],
+        ["xpath=//div[@id='messagePanel']/table/tbody/tr/td", "xpath:idRelative"],
+        ["xpath=//td", "xpath:position"],
+        ["xpath=//td[contains(.,'Bouncer was successfully created.')]", "xpath:innerText"]
+      ],
+      "value": "Bouncer was successfully created."
+    }]
+  }, {
+    "id": "85d58e45-ba46-43d1-bb20-6fe37dff8ad8",
+    "name": "CreateBouncerValidation",
+    "commands": [{
+      "id": "87f99650-4b2c-49a7-b47a-67b30e7358be",
+      "comment": "Log Into JSF Account",
+      "command": "run",
+      "target": "Login",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "72dcd506-2686-4cee-a169-f88ec6922da0",
+      "comment": "",
+      "command": "click",
+      "target": "id=listForm:createLink",
+      "targets": [
+        ["id=listForm:createLink", "id"],
+        ["linkText=Create New Bouncer", "linkText"],
+        ["css=#listForm\\3A createLink", "css:finder"],
+        ["xpath=//a[contains(text(),'Create New Bouncer')]", "xpath:link"],
+        ["xpath=//a[@id='listForm:createLink']", "xpath:attributes"],
+        ["xpath=//form[@id='listForm']/a[2]", "xpath:idRelative"],
+        ["xpath=(//a[contains(@href, '#')])[32]", "xpath:href"],
+        ["xpath=//form/a[2]", "xpath:position"],
+        ["xpath=//a[contains(.,'Create New Bouncer')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "91682524-ef50-49c3-b908-4e8bbd462df0",
+      "comment": "Save Form with no value inputted",
+      "command": "click",
+      "target": "id=createForm:saveLink",
+      "targets": [
+        ["id=createForm:saveLink", "id"],
+        ["linkText=Save", "linkText"],
+        ["css=#createForm\\3AsaveLink", "css:finder"],
+        ["xpath=//a[contains(text(),'Save')]", "xpath:link"],
+        ["xpath=//a[@id='createForm:saveLink']", "xpath:attributes"],
+        ["xpath=//form[@id='createForm']/a", "xpath:idRelative"],
+        ["xpath=//a[contains(@href, '#')]", "xpath:href"],
+        ["xpath=//a", "xpath:position"],
+        ["xpath=//a[contains(.,'Save')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "33be0767-045b-4974-bf8c-a3060e1aa5e0",
+      "comment": "Verify Error Message for x Position",
+      "command": "assertText",
+      "target": "css=table:nth-child(1) tr:nth-child(1) > td",
+      "targets": [
+        ["css=table:nth-child(1) tr:nth-child(1) > td", "css:finder"],
+        ["xpath=//div[@id='messagePanel']/table/tbody/tr/td", "xpath:idRelative"],
+        ["xpath=//td", "xpath:position"],
+        ["xpath=//td[contains(.,'xPosition cannot be empty.')]", "xpath:innerText"]
+      ],
+      "value": "xPosition cannot be empty. "
+    }, {
+      "id": "0fa8c636-8a65-4984-9990-3993e8075988",
+      "comment": "Verify Error Message for y Position",
+      "command": "assertText",
+      "target": "css=table:nth-child(1) tr:nth-child(2) > td",
+      "targets": [
+        ["css=table:nth-child(1) tr:nth-child(2) > td", "css:finder"],
+        ["xpath=//div[@id='messagePanel']/table/tbody/tr[2]/td", "xpath:idRelative"],
+        ["xpath=//tr[2]/td", "xpath:position"],
+        ["xpath=//td[contains(.,'yPosition cannot be empty.')]", "xpath:innerText"]
+      ],
+      "value": "yPosition cannot be empty. "
+    }, {
+      "id": "fbf22727-8aa6-4d32-8209-30fb55f091c4",
+      "comment": "Verify Error Message for y Speed",
+      "command": "assertText",
+      "target": "css=table:nth-child(1) tr:nth-child(3) > td",
+      "targets": [
+        ["css=table:nth-child(1) tr:nth-child(3) > td", "css:finder"],
+        ["xpath=//div[@id='messagePanel']/table/tbody/tr[3]/td", "xpath:idRelative"],
+        ["xpath=//tr[3]/td", "xpath:position"],
+        ["xpath=//td[contains(.,'ySpeed cannot be empty.')]", "xpath:innerText"]
+      ],
+      "value": "ySpeed cannot be empty."
+    }, {
+      "id": "489d04dc-2203-4c08-9b72-1b8ce0e739e6",
+      "comment": "Verify Error Message for Size",
+      "command": "assertText",
+      "target": "css=table:nth-child(1) tr:nth-child(4) > td",
+      "targets": [
+        ["css=table:nth-child(1) tr:nth-child(4) > td", "css:finder"],
+        ["xpath=//div[@id='messagePanel']/table/tbody/tr[4]/td", "xpath:idRelative"],
+        ["xpath=//tr[4]/td", "xpath:position"],
+        ["xpath=//td[contains(.,'Size cannot be empty.')]", "xpath:innerText"]
+      ],
+      "value": "Size cannot be empty. "
+    }, {
+      "id": "efcf54ef-1da3-4400-add6-03afff3fa305",
+      "comment": "Verify That we did not leave Create New Bouncer Page",
+      "command": "assertText",
+      "target": "css=h1",
+      "targets": [
+        ["css=h1", "css:finder"],
+        ["xpath=//h1", "xpath:position"],
+        ["xpath=//h1[contains(.,'Create New Bouncer')]", "xpath:innerText"]
+      ],
+      "value": "Create New Bouncer"
+    }]
+  }, {
+    "id": "55362f57-d0c9-444d-9183-1daeb4c9152d",
+    "name": "DeleteBouncer",
+    "commands": [{
+      "id": "169f8b33-6d31-4239-8233-85a230c6d895",
+      "comment": "Log in as jsf user",
+      "command": "run",
+      "target": "Login",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "92d6e702-63fa-411e-b882-feb9b39a6d6e",
+      "comment": "Store the id of first bouncer",
+      "command": "storeText",
+      "target": "id=listForm:datalist:0:id",
+      "targets": [
+        ["id=listForm:datalist:0:id", "id"],
+        ["css=#listForm\\3A datalist\\3A 0\\3Aid", "css:finder"],
+        ["xpath=//span[@id='listForm:datalist:0:id']", "xpath:attributes"],
+        ["xpath=//table[@id='listForm:datalist']/tbody/tr/td/span", "xpath:idRelative"],
+        ["xpath=//td/span", "xpath:position"],
+        ["xpath=//span[contains(.,'1551')]", "xpath:innerText"]
+      ],
+      "value": "idToDelete"
+    }, {
+      "id": "2593f134-02ba-4398-bd91-d6c2e6484706",
+      "comment": "",
+      "command": "click",
+      "target": "id=listForm:datalist:0:destroyLink",
+      "targets": [
+        ["id=listForm:datalist:0:destroyLink", "id"],
+        ["linkText=Destroy", "linkText"],
+        ["css=#listForm\\3A datalist\\3A 0\\3A destroyLink", "css:finder"],
+        ["xpath=//a[contains(text(),'Destroy')]", "xpath:link"],
+        ["xpath=//a[@id='listForm:datalist:0:destroyLink']", "xpath:attributes"],
+        ["xpath=//table[@id='listForm:datalist']/tbody/tr/td[6]/a[3]", "xpath:idRelative"],
+        ["xpath=(//a[contains(@href, '#')])[4]", "xpath:href"],
+        ["xpath=//a[3]", "xpath:position"],
+        ["xpath=//a[contains(.,'Destroy')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "fa064e13-519c-425f-a77b-276652da9b2e",
+      "comment": "Check success message of delete",
+      "command": "assertText",
+      "target": "css=tbody:nth-child(1) td",
+      "targets": [
+        ["css=tbody:nth-child(1) td", "css:finder"],
+        ["xpath=//div[@id='listForm:messagePanel']/table/tbody/tr/td", "xpath:idRelative"],
+        ["xpath=//td", "xpath:position"],
+        ["xpath=//td[contains(.,'Bouncer was successfully deleted.')]", "xpath:innerText"]
+      ],
+      "value": "Bouncer was successfully deleted."
+    }, {
+      "id": "89672f5a-6272-40d5-9840-76beabc6f3c8",
+      "comment": "Verify Deleted ID is not present",
+      "command": "assertElementNotPresent",
+      "target": "xpath=//span[@id='listForm:datalist:0:id' and text()=' ${idToDelete}']",
+      "targets": [
+        ["id=listForm:datalist:0:id", "id"],
+        ["css=#listForm\\3A datalist\\3A 0\\3Aid", "css:finder"],
+        ["xpath=//span[@id='listForm:datalist:0:id']", "xpath:attributes"],
+        ["xpath=//table[@id='listForm:datalist']/tbody/tr/td/span", "xpath:idRelative"],
+        ["xpath=//td/span", "xpath:position"],
+        ["xpath=//span[contains(.,'1552')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }]
+  }, {
+    "id": "60ad1622-2564-4992-823e-4195cec889ed",
+    "name": "EditBouncer",
+    "commands": [{
+      "id": "c7a861a6-5758-4726-8438-0faf19e9b13c",
+      "comment": "Log in as jsf User",
+      "command": "run",
+      "target": "Login",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "13d93470-4728-488a-8180-cbdc221cd76f",
+      "comment": "",
+      "command": "click",
+      "target": "id=listForm:datalist:0:editLink",
+      "targets": [
+        ["id=listForm:datalist:0:editLink", "id"],
+        ["linkText=Edit", "linkText"],
+        ["css=#listForm\\3A datalist\\3A 0\\3A editLink", "css:finder"],
+        ["xpath=//a[contains(text(),'Edit')]", "xpath:link"],
+        ["xpath=//a[@id='listForm:datalist:0:editLink']", "xpath:attributes"],
+        ["xpath=//table[@id='listForm:datalist']/tbody/tr/td[6]/a[2]", "xpath:idRelative"],
+        ["xpath=(//a[contains(@href, '#')])[3]", "xpath:href"],
+        ["xpath=//a[2]", "xpath:position"],
+        ["xpath=//a[contains(.,'Edit')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "4019cd18-725e-4a56-b1ec-955bb7a168de",
+      "comment": "",
+      "command": "click",
+      "target": "id=editForm:xPosition",
+      "targets": [
+        ["id=editForm:xPosition", "id"],
+        ["name=editForm:xPosition", "name"],
+        ["css=#editForm\\3AxPosition", "css:finder"],
+        ["xpath=//input[@id='editForm:xPosition']", "xpath:attributes"],
+        ["xpath=//form[@id='editForm']/table/tbody/tr/td[2]/input", "xpath:idRelative"],
+        ["xpath=//td[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "6d36d62a-3894-4d2f-9a94-ddce36261571",
+      "comment": "",
+      "command": "type",
+      "target": "id=editForm:xPosition",
+      "targets": [
+        ["id=editForm:xPosition", "id"],
+        ["name=editForm:xPosition", "name"],
+        ["css=#editForm\\3AxPosition", "css:finder"],
+        ["xpath=//input[@id='editForm:xPosition']", "xpath:attributes"],
+        ["xpath=//form[@id='editForm']/table/tbody/tr/td[2]/input", "xpath:idRelative"],
+        ["xpath=//td[2]/input", "xpath:position"]
+      ],
+      "value": "150"
+    }, {
+      "id": "687227a6-ba08-4e13-ac6b-ee05b404b281",
+      "comment": "",
+      "command": "click",
+      "target": "id=editForm:yPosition",
+      "targets": [
+        ["id=editForm:yPosition", "id"],
+        ["name=editForm:yPosition", "name"],
+        ["css=#editForm\\3AyPosition", "css:finder"],
+        ["xpath=//input[@id='editForm:yPosition']", "xpath:attributes"],
+        ["xpath=//form[@id='editForm']/table/tbody/tr[2]/td[2]/input", "xpath:idRelative"],
+        ["xpath=//tr[2]/td[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "b430d96f-1260-4568-95e4-53ff32851d5b",
+      "comment": "",
+      "command": "type",
+      "target": "id=editForm:yPosition",
+      "targets": [
+        ["id=editForm:yPosition", "id"],
+        ["name=editForm:yPosition", "name"],
+        ["css=#editForm\\3AyPosition", "css:finder"],
+        ["xpath=//input[@id='editForm:yPosition']", "xpath:attributes"],
+        ["xpath=//form[@id='editForm']/table/tbody/tr[2]/td[2]/input", "xpath:idRelative"],
+        ["xpath=//tr[2]/td[2]/input", "xpath:position"]
+      ],
+      "value": "30"
+    }, {
+      "id": "e37f0f8a-e27c-4870-8717-e0d856dc0518",
+      "comment": "",
+      "command": "click",
+      "target": "id=editForm:ySpeed",
+      "targets": [
+        ["id=editForm:ySpeed", "id"],
+        ["name=editForm:ySpeed", "name"],
+        ["css=#editForm\\3AySpeed", "css:finder"],
+        ["xpath=//input[@id='editForm:ySpeed']", "xpath:attributes"],
+        ["xpath=//form[@id='editForm']/table/tbody/tr[3]/td[2]/input", "xpath:idRelative"],
+        ["xpath=//tr[3]/td[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "3552191f-8708-4def-a4dc-1b6b40c6ac78",
+      "comment": "",
+      "command": "type",
+      "target": "id=editForm:ySpeed",
+      "targets": [
+        ["id=editForm:ySpeed", "id"],
+        ["name=editForm:ySpeed", "name"],
+        ["css=#editForm\\3AySpeed", "css:finder"],
+        ["xpath=//input[@id='editForm:ySpeed']", "xpath:attributes"],
+        ["xpath=//form[@id='editForm']/table/tbody/tr[3]/td[2]/input", "xpath:idRelative"],
+        ["xpath=//tr[3]/td[2]/input", "xpath:position"]
+      ],
+      "value": "10"
+    }, {
+      "id": "0a8c0ac8-6612-4186-a39b-10ab51ef1d66",
+      "comment": "",
+      "command": "click",
+      "target": "id=editForm:saveLink",
+      "targets": [
+        ["id=editForm:saveLink", "id"],
+        ["linkText=Save", "linkText"],
+        ["css=#editForm\\3AsaveLink", "css:finder"],
+        ["xpath=//a[contains(text(),'Save')]", "xpath:link"],
+        ["xpath=//a[@id='editForm:saveLink']", "xpath:attributes"],
+        ["xpath=//form[@id='editForm']/a", "xpath:idRelative"],
+        ["xpath=//a[contains(@href, '#')]", "xpath:href"],
+        ["xpath=//a", "xpath:position"],
+        ["xpath=//a[contains(.,'Save')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "45fa6e96-f1a8-417f-80e2-d956b48583ec",
+      "comment": "Check Success Message of Edit Submission",
+      "command": "assertText",
+      "target": "css=table:nth-child(1) td",
+      "targets": [
+        ["css=table:nth-child(1) td", "css:finder"],
+        ["xpath=//div[@id='messagePanel']/table/tbody/tr/td", "xpath:idRelative"],
+        ["xpath=//td", "xpath:position"],
+        ["xpath=//td[contains(.,'Bouncer was successfully updated.')]", "xpath:innerText"]
+      ],
+      "value": "Bouncer was successfully updated."
+    }, {
+      "id": "d6c6570f-e87b-4272-b2bc-af0c84dad5db",
+      "comment": "Check if x position is updated",
+      "command": "assertText",
+      "target": "id=viewForm:xPosition",
+      "targets": [
+        ["id=viewForm:xPosition", "id"],
+        ["css=#viewForm\\3AxPosition", "css:finder"],
+        ["xpath=//span[@id='viewForm:xPosition']", "xpath:attributes"],
+        ["xpath=//form[@id='viewForm']/table/tbody/tr[2]/td[2]/span", "xpath:idRelative"],
+        ["xpath=//tr[2]/td[2]/span", "xpath:position"],
+        ["xpath=//span[contains(.,'150')]", "xpath:innerText"]
+      ],
+      "value": "150"
+    }, {
+      "id": "3a6b88e5-ad19-4f4e-9944-65ca8f87e18a",
+      "comment": "Check if y position is updated",
+      "command": "assertText",
+      "target": "id=viewForm:yPosition",
+      "targets": [
+        ["id=viewForm:yPosition", "id"],
+        ["css=#viewForm\\3AyPosition", "css:finder"],
+        ["xpath=//span[@id='viewForm:yPosition']", "xpath:attributes"],
+        ["xpath=//form[@id='viewForm']/table/tbody/tr[3]/td[2]/span", "xpath:idRelative"],
+        ["xpath=//tr[3]/td[2]/span", "xpath:position"],
+        ["xpath=//span[contains(.,'30')]", "xpath:innerText"]
+      ],
+      "value": "30"
+    }, {
+      "id": "49a13a92-093f-442e-8bc1-ebbb0cbc16a7",
+      "comment": "Check if y speed is updated",
+      "command": "assertText",
+      "target": "id=viewForm:ySpeed",
+      "targets": [
+        ["id=viewForm:ySpeed", "id"],
+        ["css=#viewForm\\3AySpeed", "css:finder"],
+        ["xpath=//span[@id='viewForm:ySpeed']", "xpath:attributes"],
+        ["xpath=//form[@id='viewForm']/table/tbody/tr[4]/td[2]/span", "xpath:idRelative"],
+        ["xpath=//tr[4]/td[2]/span", "xpath:position"],
+        ["xpath=//span[contains(.,'10')]", "xpath:innerText"]
+      ],
+      "value": "10"
+    }]
+  }, {
+    "id": "6fe25422-64a0-443c-b276-0c2edf79a95b",
+    "name": "ViewAppUserPagesASNonEntitledUser",
+    "commands": [{
+      "id": "a0ae8676-b82a-4a96-86f2-73a5a6a8dd00",
+      "comment": "Login as JSF User",
+      "command": "run",
+      "target": "Login",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "0f33fff6-555b-43c4-92f6-37e42dba4f1e",
+      "comment": "",
+      "command": "click",
+      "target": "id=listForm:indexLink",
+      "targets": [
+        ["id=listForm:indexLink", "id"],
+        ["linkText=Index", "linkText"],
+        ["name=listForm:indexLink", "name"],
+        ["css=#listForm\\3AindexLink", "css:finder"],
+        ["xpath=//a[contains(text(),'Index')]", "xpath:link"],
+        ["xpath=//a[@id='listForm:indexLink']", "xpath:attributes"],
+        ["xpath=//form[@id='listForm']/a[3]", "xpath:idRelative"],
+        ["xpath=//a[contains(@href, '/CST8218-bouncergame2/faces/index.xhtml')]", "xpath:href"],
+        ["xpath=//form/a[3]", "xpath:position"],
+        ["xpath=//a[contains(.,'Index')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "b89172c1-79a4-49d8-9401-511cd0d411bc",
+      "comment": "",
+      "command": "click",
+      "target": "linkText=User Administration",
+      "targets": [
+        ["linkText=User Administration", "linkText"],
+        ["css=a:nth-child(3)", "css:finder"],
+        ["xpath=//a[contains(text(),'User Administration')]", "xpath:link"],
+        ["xpath=//a[@onclick=\"mojarra.cljs(document.getElementById('appUserForm'),{'appUserForm:j_idt11':'appUserForm:j_idt11'},'');return false\"]", "xpath:attributes"],
+        ["xpath=//form[@id='appUserForm']/a", "xpath:idRelative"],
+        ["xpath=//a[contains(@href, '#')]", "xpath:href"],
+        ["xpath=//form[2]/a", "xpath:position"],
+        ["xpath=//a[contains(.,'User Administration')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "6ce24e3b-8531-447b-ac79-289b7f1e029a",
+      "comment": "Verify that 403 is shown",
+      "command": "assertElementPresent",
+      "target": "css=h1",
+      "targets": [
+        ["css=h1", "css:finder"],
+        ["xpath=//h1", "xpath:position"],
+        ["xpath=//h1[contains(.,'HTTP Status 403 - Forbidden')]", "xpath:innerText"]
+      ],
+      "value": "HTTP Status 403 - Forbidden"
+    }]
+  }, {
+    "id": "3b7f24fa-f289-4a21-b222-954f7d50c32a",
+    "name": "ViewBouncer",
+    "commands": [{
+      "id": "0ea3fc05-18b4-4ad4-beb0-7f167808088e",
+      "comment": "Login As JSF User",
+      "command": "run",
+      "target": "Login",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "d0dbbec1-92c1-4722-a1a3-6d5015dd9b54",
+      "comment": "Store the ID of the first row",
+      "command": "storeText",
+      "target": "id=listForm:datalist:0:id",
+      "targets": [
+        ["id=listForm:datalist:0:id", "id"],
+        ["css=#listForm\\3A datalist\\3A 0\\3Aid", "css:finder"],
+        ["xpath=//span[@id='listForm:datalist:0:id']", "xpath:attributes"],
+        ["xpath=//table[@id='listForm:datalist']/tbody/tr/td/span", "xpath:idRelative"],
+        ["xpath=//td/span", "xpath:position"],
+        ["xpath=//span[contains(.,'1553')]", "xpath:innerText"]
+      ],
+      "value": "rowOneID"
+    }, {
+      "id": "e6bc9e51-c8d9-4cc8-9146-2575ca3ed631",
+      "comment": "Store x position of row 1",
+      "command": "storeText",
+      "target": "id=listForm:datalist:0:xPosition",
+      "targets": [
+        ["id=listForm:datalist:0:xPosition", "id"],
+        ["css=#listForm\\3A datalist\\3A 0\\3AxPosition", "css:finder"],
+        ["xpath=//span[@id='listForm:datalist:0:xPosition']", "xpath:attributes"],
+        ["xpath=//table[@id='listForm:datalist']/tbody/tr/td[2]/span", "xpath:idRelative"],
+        ["xpath=//td[2]/span", "xpath:position"],
+        ["xpath=//span[contains(.,'150')]", "xpath:innerText"]
+      ],
+      "value": "rowOneXposition"
+    }, {
+      "id": "1edcf37d-fed2-4e3e-b0b9-b80970404992",
+      "comment": "",
+      "command": "click",
+      "target": "id=listForm:datalist:0:viewLink",
+      "targets": [
+        ["id=listForm:datalist:0:viewLink", "id"],
+        ["linkText=View", "linkText"],
+        ["css=#listForm\\3A datalist\\3A 0\\3AviewLink", "css:finder"],
+        ["xpath=//a[contains(text(),'View')]", "xpath:link"],
+        ["xpath=//a[@id='listForm:datalist:0:viewLink']", "xpath:attributes"],
+        ["xpath=//table[@id='listForm:datalist']/tbody/tr/td[6]/a", "xpath:idRelative"],
+        ["xpath=(//a[contains(@href, '#')])[2]", "xpath:href"],
+        ["xpath=//td[6]/a", "xpath:position"],
+        ["xpath=//a[contains(.,'View')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "8cf12b57-a1c8-4313-837d-0e7fd90dd1a4",
+      "comment": "Verify ID matches",
+      "command": "assertText",
+      "target": "xpath=//span[@id='viewForm:id']",
+      "targets": [
+        ["id=viewForm:id", "id"],
+        ["css=#viewForm\\3Aid", "css:finder"],
+        ["xpath=//span[@id='viewForm:id']", "xpath:attributes"],
+        ["xpath=//form[@id='viewForm']/table/tbody/tr/td[2]/span", "xpath:idRelative"],
+        ["xpath=//td[2]/span", "xpath:position"],
+        ["xpath=//span[contains(.,'1553')]", "xpath:innerText"]
+      ],
+      "value": "${rowOneID}"
+    }, {
+      "id": "2617744a-03bd-479f-badf-f76ad75877af",
+      "comment": "Verify x position matches",
+      "command": "assertText",
+      "target": "xpath=//span[@id='viewForm:xPosition']",
+      "targets": [
+        ["id=viewForm:xPosition", "id"],
+        ["css=#viewForm\\3AxPosition", "css:finder"],
+        ["xpath=//span[@id='viewForm:xPosition']", "xpath:attributes"],
+        ["xpath=//form[@id='viewForm']/table/tbody/tr[2]/td[2]/span", "xpath:idRelative"],
+        ["xpath=//tr[2]/td[2]/span", "xpath:position"],
+        ["xpath=//span[contains(.,'150')]", "xpath:innerText"]
+      ],
+      "value": "${rowOneXposition}"
+    }, {
+      "id": "f52edd3d-eb15-4e75-ab83-978e91ee3c7d",
+      "comment": "",
+      "command": "click",
+      "target": "id=viewForm:showAllLink",
+      "targets": [
+        ["id=viewForm:showAllLink", "id"],
+        ["linkText=Show All Bouncer Items", "linkText"],
+        ["css=#viewForm\\3AshowAllLink", "css:finder"],
+        ["xpath=//a[contains(text(),'Show All Bouncer Items')]", "xpath:link"],
+        ["xpath=//a[@id='viewForm:showAllLink']", "xpath:attributes"],
+        ["xpath=//form[@id='viewForm']/a[4]", "xpath:idRelative"],
+        ["xpath=(//a[contains(@href, '#')])[3]", "xpath:href"],
+        ["xpath=//a[4]", "xpath:position"],
+        ["xpath=//a[contains(.,'Show All Bouncer Items')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "a262dc21-1f98-4b34-acbe-03e16b2db89d",
+      "comment": "Verify we return back to lisst",
+      "command": "assertText",
+      "target": "css=h1",
+      "targets": [
+        ["css=h1", "css:finder"],
+        ["xpath=//h1", "xpath:position"],
+        ["xpath=//h1[contains(.,'List')]", "xpath:innerText"]
+      ],
+      "value": "List"
+    }]
+  }, {
+    "id": "1b707110-2ee7-4cdb-9f4a-58e81836c2cf",
+    "name": "FrenchCreate",
+    "commands": [{
+      "id": "86e86c4c-b3b9-4783-bf94-3325638b00d3",
+      "comment": "Login as jsf user",
+      "command": "run",
+      "target": "Login",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "c038c537-d381-4a1b-a666-482d586385ca",
+      "comment": "",
+      "command": "click",
+      "target": "id=listForm:indexLink",
+      "targets": [
+        ["id=listForm:indexLink", "id"],
+        ["linkText=Index", "linkText"],
+        ["name=listForm:indexLink", "name"],
+        ["css=#listForm\\3AindexLink", "css:finder"],
+        ["xpath=//a[contains(text(),'Index')]", "xpath:link"],
+        ["xpath=//a[@id='listForm:indexLink']", "xpath:attributes"],
+        ["xpath=//form[@id='listForm']/a[3]", "xpath:idRelative"],
+        ["xpath=//a[contains(@href, '/CST8218-bouncergame2/faces/index.xhtml')]", "xpath:href"],
+        ["xpath=//form/a[3]", "xpath:position"],
+        ["xpath=//a[contains(.,'Index')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "445dfe88-2753-4334-a547-07bba7d1013f",
+      "comment": "",
+      "command": "click",
+      "target": "id=bouncerListLink",
+      "targets": [
+        ["id=bouncerListLink", "id"],
+        ["linkText=Show All Bouncer Items", "linkText"],
+        ["name=bouncerListLink", "name"],
+        ["css=#bouncerListLink", "css:finder"],
+        ["xpath=//a[contains(text(),'Show All Bouncer Items')]", "xpath:link"],
+        ["xpath=//a[@id='bouncerListLink']", "xpath:attributes"],
+        ["xpath=//a[contains(@href, '/CST8218-bouncergame2/faces/bouncer/List.xhtml')]", "xpath:href"],
+        ["xpath=//a", "xpath:position"],
+        ["xpath=//a[contains(.,'Show All Bouncer Items')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "e9fc17a9-df56-40c7-9133-7394f5f9be21",
+      "comment": "",
+      "command": "click",
+      "target": "id=listForm:indexLink",
+      "targets": [
+        ["id=listForm:indexLink", "id"],
+        ["linkText=Accueil", "linkText"],
+        ["name=listForm:indexLink", "name"],
+        ["css=#listForm\\3AindexLink", "css:finder"],
+        ["xpath=//a[contains(text(),'Accueil')]", "xpath:link"],
+        ["xpath=//a[@id='listForm:indexLink']", "xpath:attributes"],
+        ["xpath=//form[@id='listForm']/a[3]", "xpath:idRelative"],
+        ["xpath=//a[contains(@href, '/CST8218-bouncergame2/faces/index.xhtml')]", "xpath:href"],
+        ["xpath=//form/a[3]", "xpath:position"],
+        ["xpath=//a[contains(.,'Accueil')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "bc76459e-e85a-41fc-bd5e-cb44b3d04405",
+      "comment": "",
+      "command": "click",
+      "target": "id=languageForm:language",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "d6e55c3c-a261-41f8-a395-31d3ff034d6a",
+      "comment": "",
+      "command": "select",
+      "target": "id=languageForm:language",
+      "targets": [],
+      "value": "label=Français"
+    }, {
+      "id": "be7a4d9a-e80c-4662-b590-8c294efe7288",
+      "comment": "",
+      "command": "click",
+      "target": "id=bouncerListLink",
+      "targets": [
+        ["id=bouncerListLink", "id"],
+        ["linkText=Show All Bouncer Items", "linkText"],
+        ["name=bouncerListLink", "name"],
+        ["css=#bouncerListLink", "css:finder"],
+        ["xpath=//a[contains(text(),'Show All Bouncer Items')]", "xpath:link"],
+        ["xpath=//a[@id='bouncerListLink']", "xpath:attributes"],
+        ["xpath=//a[contains(@href, '/CST8218-bouncergame2/faces/bouncer/List.xhtml')]", "xpath:href"],
+        ["xpath=//a", "xpath:position"],
+        ["xpath=//a[contains(.,'Show All Bouncer Items')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "0532ef1d-b1ad-4576-ab9b-9428c715c5b1",
+      "comment": "Verify if create new bouncer is in french",
+      "command": "assertText",
+      "target": "id=listForm:createLink",
+      "targets": [
+        ["id=listForm:createLink", "id"],
+        ["linkText=Créer un nouveau bouncer", "linkText"],
+        ["css=#listForm\\3A createLink", "css:finder"],
+        ["xpath=//a[contains(text(),'Créer un nouveau bouncer')]", "xpath:link"],
+        ["xpath=//a[@id='listForm:createLink']", "xpath:attributes"],
+        ["xpath=//form[@id='listForm']/a[2]", "xpath:idRelative"],
+        ["xpath=(//a[contains(@href, '#')])[32]", "xpath:href"],
+        ["xpath=//form/a[2]", "xpath:position"],
+        ["xpath=//a[contains(.,'Créer un nouveau bouncer')]", "xpath:innerText"]
+      ],
+      "value": "Créer un nouveau bouncer"
+    }, {
+      "id": "816978a4-646c-423f-bce2-8bb17aa25e80",
+      "comment": "",
+      "command": "click",
+      "target": "id=listForm:createLink",
+      "targets": [
+        ["id=listForm:createLink", "id"],
+        ["linkText=Créer un nouveau bouncer", "linkText"],
+        ["css=#listForm\\3A createLink", "css:finder"],
+        ["xpath=//a[contains(text(),'Créer un nouveau bouncer')]", "xpath:link"],
+        ["xpath=//a[@id='listForm:createLink']", "xpath:attributes"],
+        ["xpath=//form[@id='listForm']/a[2]", "xpath:idRelative"],
+        ["xpath=(//a[contains(@href, '#')])[32]", "xpath:href"],
+        ["xpath=//form/a[2]", "xpath:position"],
+        ["xpath=//a[contains(.,'Créer un nouveau bouncer')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "167b9001-ff5f-489f-aa36-7e69c679ddc6",
+      "comment": "Verify title of create new bouncer is in french",
+      "command": "assertText",
+      "target": "css=h1",
+      "targets": [
+        ["css=h1", "css:finder"],
+        ["xpath=//h1", "xpath:position"],
+        ["xpath=//h1[contains(.,'Créer un nouveau bouncer')]", "xpath:innerText"]
+      ],
+      "value": "Créer un nouveau bouncer"
+    }, {
+      "id": "2b6d36f6-42c5-4151-847d-e4627bc9cdd4",
+      "comment": "",
+      "command": "click",
+      "target": "id=createForm:saveLink",
+      "targets": [
+        ["id=createForm:saveLink", "id"],
+        ["linkText=Enregistrer", "linkText"],
+        ["css=#createForm\\3AsaveLink", "css:finder"],
+        ["xpath=//a[contains(text(),'Enregistrer')]", "xpath:link"],
+        ["xpath=//a[@id='createForm:saveLink']", "xpath:attributes"],
+        ["xpath=//form[@id='createForm']/a", "xpath:idRelative"],
+        ["xpath=//a[contains(@href, '#')]", "xpath:href"],
+        ["xpath=//a", "xpath:position"],
+        ["xpath=//a[contains(.,'Enregistrer')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "adc3e5a8-3ae2-48f9-a399-40ca75ad62e1",
+      "comment": "Verify if empty fields result in french error message",
+      "command": "assertText",
+      "target": "css=table:nth-child(1) tr:nth-child(1) > td",
+      "targets": [
+        ["css=table:nth-child(1) tr:nth-child(1) > td", "css:finder"],
+        ["xpath=//div[@id='messagePanel']/table/tbody/tr/td", "xpath:idRelative"],
+        ["xpath=//td", "xpath:position"],
+        ["xpath=//td[contains(.,'La position X est obligatoire.')]", "xpath:innerText"]
+      ],
+      "value": "La position X est obligatoire."
+    }, {
+      "id": "204e48d3-2a8e-4ca7-ba4a-97be9282ed55",
+      "comment": "",
+      "command": "click",
+      "target": "id=createForm:indexLink",
+      "targets": [
+        ["id=createForm:indexLink", "id"],
+        ["linkText=Accueil", "linkText"],
+        ["name=createForm:indexLink", "name"],
+        ["css=#createForm\\3AindexLink", "css:finder"],
+        ["xpath=//a[contains(text(),'Accueil')]", "xpath:link"],
+        ["xpath=//a[@id='createForm:indexLink']", "xpath:attributes"],
+        ["xpath=//form[@id='createForm']/a[3]", "xpath:idRelative"],
+        ["xpath=//a[contains(@href, '/CST8218-bouncergame2/faces/index.xhtml')]", "xpath:href"],
+        ["xpath=//a[3]", "xpath:position"],
+        ["xpath=//a[contains(.,'Accueil')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "c7bf535b-8b84-4238-b368-a9c20f5dfde1",
+      "comment": "",
+      "command": "click",
+      "target": "id=languageForm:language",
+      "targets": [
+        ["id=languageForm:language", "id"],
+        ["name=languageForm:language", "name"],
+        ["css=#languageForm\\3Alanguage", "css:finder"],
+        ["xpath=//select[@id='languageForm:language']", "xpath:attributes"],
+        ["xpath=//form[@id='languageForm']/select", "xpath:idRelative"],
+        ["xpath=//select", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "8311e576-ea0b-4381-85da-3b52c5e7f897",
+      "comment": "",
+      "command": "select",
+      "target": "id=languageForm:language",
+      "targets": [],
+      "value": "label=English"
+    }, {
+      "id": "35d91565-2e97-4a33-a5d0-288f7a7a04c7",
+      "comment": "",
+      "command": "click",
+      "target": "css=option:nth-child(1)",
+      "targets": [
+        ["css=option:nth-child(1)", "css:finder"],
+        ["xpath=//option[@value='en']", "xpath:attributes"],
+        ["xpath=//select[@id='languageForm:language']/option", "xpath:idRelative"],
+        ["xpath=//option", "xpath:position"],
+        ["xpath=//option[contains(.,'English')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "73f77972-c3a7-41b2-b39c-9e2ae046d4ed",
+      "comment": "",
+      "command": "click",
+      "target": "id=bouncerListLink",
+      "targets": [
+        ["id=bouncerListLink", "id"],
+        ["linkText=Show All Bouncer Items", "linkText"],
+        ["name=bouncerListLink", "name"],
+        ["css=#bouncerListLink", "css:finder"],
+        ["xpath=//a[contains(text(),'Show All Bouncer Items')]", "xpath:link"],
+        ["xpath=//a[@id='bouncerListLink']", "xpath:attributes"],
+        ["xpath=//a[contains(@href, '/CST8218-bouncergame2/faces/bouncer/List.xhtml')]", "xpath:href"],
+        ["xpath=//a", "xpath:position"],
+        ["xpath=//a[contains(.,'Show All Bouncer Items')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "21bd0e81-4a34-4603-a455-772797765cc0",
+      "comment": "Assert Create new Bouncer link is in english",
+      "command": "assertText",
+      "target": "id=listForm:createLink",
+      "targets": [
+        ["id=listForm:createLink", "id"],
+        ["linkText=Create New Bouncer", "linkText"],
+        ["css=#listForm\\3A createLink", "css:finder"],
+        ["xpath=//a[contains(text(),'Create New Bouncer')]", "xpath:link"],
+        ["xpath=//a[@id='listForm:createLink']", "xpath:attributes"],
+        ["xpath=//form[@id='listForm']/a[2]", "xpath:idRelative"],
+        ["xpath=(//a[contains(@href, '#')])[32]", "xpath:href"],
+        ["xpath=//form/a[2]", "xpath:position"],
+        ["xpath=//a[contains(.,'Create New Bouncer')]", "xpath:innerText"]
+      ],
+      "value": "Create New Bouncer"
+    }]
+  }],
+  "suites": [{
+    "id": "a05b197d-5374-4229-9771-9fa906d714dc",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": []
+  }],
+  "urls": ["http://localhost:8080/CST8218-bouncergame2/"],
+  "plugins": []
+}
