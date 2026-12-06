@@ -10,63 +10,68 @@
             <h:outputText value="#{bundle.ListBouncerTitle}"></h:outputText>
         </ui:define>
         <ui:define name="body">
-            <h:form styleClass="jsfcrud_list_form">
+            <!-- Assignment 2 - Brian: the form, the table and the links have fixed ids so Selenium tests can find them.
+                 Without an id, JSF makes up ids like j_idt12 that can change when the page changes.
+                 Links are found by id, not by their text, so the tests still work in French. -->
+            <!-- Inside the table JSF adds the row number, so the Edit link of the first row is
+                 listForm:datalist:0:editLink, the second row is listForm:datalist:1:editLink, and so on. -->
+            <h:form id="listForm" styleClass="jsfcrud_list_form">
                 <h:panelGroup id="messagePanel" layout="block">
                     <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
                 </h:panelGroup>
                 <h:outputText escape="false" value="#{bundle.ListBouncerEmpty}" rendered="#{bouncerController.items.rowCount == 0}"/>
                 <h:panelGroup rendered="#{bouncerController.items.rowCount > 0}">
                     <h:outputText value="#{bouncerController.pagination.pageFirstItem + 1}..#{bouncerController.pagination.pageLastItem + 1}/#{bouncerController.pagination.itemsCount}"/>&nbsp;
-                    <h:commandLink action="#{bouncerController.previous}" value="#{bundle.Previous} #{bouncerController.pagination.pageSize}" rendered="#{bouncerController.pagination.hasPreviousPage}"/>&nbsp;
-                    <h:commandLink action="#{bouncerController.next}" value="#{bundle.Next} #{bouncerController.pagination.pageSize}" rendered="#{bouncerController.pagination.hasNextPage}"/>&nbsp;
-                    <h:dataTable value="#{bouncerController.items}" var="item" border="0" cellpadding="2" cellspacing="0" rowClasses="jsfcrud_odd_row,jsfcrud_even_row" rules="all" style="border:solid 1px">
+                    <h:commandLink id="previousLink" action="#{bouncerController.previous}" value="#{bundle.Previous} #{bouncerController.pagination.pageSize}" rendered="#{bouncerController.pagination.hasPreviousPage}"/>&nbsp;
+                    <h:commandLink id="nextLink" action="#{bouncerController.next}" value="#{bundle.Next} #{bouncerController.pagination.pageSize}" rendered="#{bouncerController.pagination.hasNextPage}"/>&nbsp;
+                    <h:dataTable id="datalist" value="#{bouncerController.items}" var="item" border="0" cellpadding="2" cellspacing="0" rowClasses="jsfcrud_odd_row,jsfcrud_even_row" rules="all" style="border:solid 1px">
                         <h:column>
                             <f:facet name="header">
                                 <h:outputText value="#{bundle.ListBouncerTitle_id}"/>
                             </f:facet>
-                            <h:outputText value="#{item.id}"/>
+                            <h:outputText id="id" value="#{item.id}"/>
                         </h:column>
                         <h:column>
                             <f:facet name="header">
                                 <h:outputText value="#{bundle.ListBouncerTitle_xPosition}"/>
                             </f:facet>
-                            <h:outputText value="#{item.xPosition}"/>
+                            <h:outputText id="xPosition" value="#{item.xPosition}"/>
                         </h:column>
                         <h:column>
                             <f:facet name="header">
                                 <h:outputText value="#{bundle.ListBouncerTitle_yPosition}"/>
                             </f:facet>
-                            <h:outputText value="#{item.yPosition}"/>
+                            <h:outputText id="yPosition" value="#{item.yPosition}"/>
                         </h:column>
                         <h:column>
                             <f:facet name="header">
                                 <h:outputText value="#{bundle.ListBouncerTitle_ySpeed}"/>
                             </f:facet>
-                            <h:outputText value="#{item.ySpeed}"/>
+                            <h:outputText id="ySpeed" value="#{item.ySpeed}"/>
                         </h:column>
                         <h:column>
                             <f:facet name="header">
                                 <h:outputText value="#{bundle.ListBouncerTitle_size}"/>
                             </f:facet>
-                            <h:outputText value="#{item.size}"/>
+                            <h:outputText id="size" value="#{item.size}"/>
                         </h:column>
                         <h:column>
                             <f:facet name="header">
                                 <h:outputText value="&nbsp;"/>
                             </f:facet>
-                            <h:commandLink action="#{bouncerController.prepareView}" value="#{bundle.ListBouncerViewLink}"/>
+                            <h:commandLink id="viewLink" action="#{bouncerController.prepareView}" value="#{bundle.ListBouncerViewLink}"/>
                             <h:outputText value=" "/>
-                            <h:commandLink action="#{bouncerController.prepareEdit}" value="#{bundle.ListBouncerEditLink}"/>
+                            <h:commandLink id="editLink" action="#{bouncerController.prepareEdit}" value="#{bundle.ListBouncerEditLink}"/>
                             <h:outputText value=" "/>
-                            <h:commandLink action="#{bouncerController.destroy}" value="#{bundle.ListBouncerDestroyLink}"/>
+                            <h:commandLink id="destroyLink" action="#{bouncerController.destroy}" value="#{bundle.ListBouncerDestroyLink}"/>
                         </h:column>
                     </h:dataTable>
                 </h:panelGroup>
                 <br />
-                <h:commandLink action="#{bouncerController.prepareCreate}" value="#{bundle.ListBouncerCreateLink}"/>
+                <h:commandLink id="createLink" action="#{bouncerController.prepareCreate}" value="#{bundle.ListBouncerCreateLink}"/>
                 <br />
                 <br />
-                <h:link outcome="/index" value="#{bundle.ListBouncerIndexLink}"/>
+                <h:link id="indexLink" outcome="/index" value="#{bundle.ListBouncerIndexLink}"/>
             </h:form>
         </ui:define>
     </ui:composition>

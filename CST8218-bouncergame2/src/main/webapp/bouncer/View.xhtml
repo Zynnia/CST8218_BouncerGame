@@ -13,31 +13,34 @@
             <h:panelGroup id="messagePanel" layout="block">
                 <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
             </h:panelGroup>
-            <h:form>
+            <!-- Assignment 2 - Brian: the form, the values and the links have fixed ids so Selenium tests can find them.
+                 Without an id, JSF makes up ids like j_idt12 that can change when the page changes.
+                 Links are found by id, not by their text, so the tests still work in French. -->
+            <h:form id="viewForm">
                 <h:panelGrid columns="2">
                     <h:outputText value="#{bundle.ViewBouncerLabel_id}"/>
-                    <h:outputText value="#{bouncerController.selected.id}" title="#{bundle.ViewBouncerTitle_id}"/>
+                    <h:outputText id="id" value="#{bouncerController.selected.id}" title="#{bundle.ViewBouncerTitle_id}"/>
                     <h:outputText value="#{bundle.ViewBouncerLabel_xPosition}"/>
-                    <h:outputText value="#{bouncerController.selected.xPosition}" title="#{bundle.ViewBouncerTitle_xPosition}"/>
+                    <h:outputText id="xPosition" value="#{bouncerController.selected.xPosition}" title="#{bundle.ViewBouncerTitle_xPosition}"/>
                     <h:outputText value="#{bundle.ViewBouncerLabel_yPosition}"/>
-                    <h:outputText value="#{bouncerController.selected.yPosition}" title="#{bundle.ViewBouncerTitle_yPosition}"/>
+                    <h:outputText id="yPosition" value="#{bouncerController.selected.yPosition}" title="#{bundle.ViewBouncerTitle_yPosition}"/>
                     <h:outputText value="#{bundle.ViewBouncerLabel_ySpeed}"/>
-                    <h:outputText value="#{bouncerController.selected.ySpeed}" title="#{bundle.ViewBouncerTitle_ySpeed}"/>
+                    <h:outputText id="ySpeed" value="#{bouncerController.selected.ySpeed}" title="#{bundle.ViewBouncerTitle_ySpeed}"/>
                     <h:outputText value="#{bundle.ViewBouncerLabel_size}"/>
-                    <h:outputText value="#{bouncerController.selected.size}" title="#{bundle.ViewBouncerTitle_size}"/>
+                    <h:outputText id="size" value="#{bouncerController.selected.size}" title="#{bundle.ViewBouncerTitle_size}"/>
                 </h:panelGrid>
                 <br />
-                <h:commandLink action="#{bouncerController.destroyAndView}" value="#{bundle.ViewBouncerDestroyLink}"/>
+                <h:commandLink id="destroyLink" action="#{bouncerController.destroyAndView}" value="#{bundle.ViewBouncerDestroyLink}"/>
                 <br />
                 <br />
-                <h:link outcome="Edit" value="#{bundle.ViewBouncerEditLink}"/>
+                <h:link id="editLink" outcome="Edit" value="#{bundle.ViewBouncerEditLink}"/>
                 <br />
-                <h:commandLink action="#{bouncerController.prepareCreate}" value="#{bundle.ViewBouncerCreateLink}" />
+                <h:commandLink id="createLink" action="#{bouncerController.prepareCreate}" value="#{bundle.ViewBouncerCreateLink}" />
                 <br />
-                <h:commandLink action="#{bouncerController.prepareList}" value="#{bundle.ViewBouncerShowAllLink}"/>
+                <h:commandLink id="showAllLink" action="#{bouncerController.prepareList}" value="#{bundle.ViewBouncerShowAllLink}"/>
                 <br />
                 <br />
-                <h:link outcome="/index" value="#{bundle.ViewBouncerIndexLink}"/>
+                <h:link id="indexLink" outcome="/index" value="#{bundle.ViewBouncerIndexLink}"/>
 
             </h:form>
         </ui:define>

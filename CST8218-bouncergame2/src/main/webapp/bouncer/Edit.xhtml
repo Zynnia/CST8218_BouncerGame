@@ -13,7 +13,10 @@
             <h:panelGroup id="messagePanel" layout="block">
                 <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
             </h:panelGroup>
-            <h:form>
+            <!-- Assignment 2 - Brian: the form and the links have fixed ids so Selenium tests can find them.
+                 Without an id, JSF makes up ids like j_idt12 that can change when the page changes.
+                 Links are found by id, not by their text, so the tests still work in French. -->
+            <h:form id="editForm">
                 <h:panelGrid columns="2">
                     <h:outputLabel value="#{bundle.EditBouncerLabel_xPosition}" for="xPosition" />
                     <h:inputText id="xPosition" value="#{bouncerController.selected.xPosition}" title="#{bundle.EditBouncerTitle_xPosition}" />
@@ -24,15 +27,15 @@
                     <h:outputLabel value="#{bundle.EditBouncerLabel_size}" for="size" />
                     <h:inputText id="size" value="#{bouncerController.selected.size}" title="#{bundle.EditBouncerTitle_size}" />
                 </h:panelGrid>
-                <h:commandLink action="#{bouncerController.update}" value="#{bundle.EditBouncerSaveLink}"/>
+                <h:commandLink id="saveLink" action="#{bouncerController.update}" value="#{bundle.EditBouncerSaveLink}"/>
                 <br />
                 <br />
-                <h:link outcome="View" value="#{bundle.EditBouncerViewLink}"/>
+                <h:link id="viewLink" outcome="View" value="#{bundle.EditBouncerViewLink}"/>
                 <br />
-                <h:commandLink action="#{bouncerController.prepareList}" value="#{bundle.EditBouncerShowAllLink}" immediate="true"/>
+                <h:commandLink id="showAllLink" action="#{bouncerController.prepareList}" value="#{bundle.EditBouncerShowAllLink}" immediate="true"/>
                 <br />
                 <br />
-                <h:link outcome="/index" value="#{bundle.EditBouncerIndexLink}" />
+                <h:link id="indexLink" outcome="/index" value="#{bundle.EditBouncerIndexLink}" />
             </h:form>
         </ui:define>
     </ui:composition>
